@@ -9,6 +9,8 @@
 
 L'applicazione è realizzata in HTML, CSS e JavaScript ed è utilizzabile direttamente in un browser.
 
+[Puoi giocarci qui](https://tagtthespellcaster.github.io/Vexilla/)
+
 ## Caratteristiche
 
 - Campo di battaglia basato su griglia esagonale.
