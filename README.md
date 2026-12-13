@@ -44,25 +44,25 @@ modalità giocatore contro giocatore.
 
 Gli scenari disponibili sono:
 
-| Battaglia             | Data      |
-|-----------------------|-----------|
-| Maratona              | 490 a.C.  |
-| Termopili             | 480 a.C.  |
-| Leuttra               | 371 a.C.  |
-| Trebbia               | 218 a.C.  |
-| Canne                 | 216 a.C.  |
-| Zama                  | 202 a.C.  |
-| Cinoscefale           | 197 a.C.  |
-| Adrianopoli           | 378 d.C.  |
-| Campi Catalaunici     | 451 d.C.  |
-| Dara                  | 530 d.C.  |
-| Yarmuk                | 636 d.C.  |
-| Poitiers / Tours      | 732 d.C.  |
-| Hastings              | 1066 d.C. |
-| Hattin                | 1187 d.C. |
-| Bannockburn           | 1314 d.C. |
-| Crécy                 | 1346 d.C. |
-| Agincourt             | 1415 d.C. |
+| Battaglia | Data | Eserciti coinvolti |
+|---|---:|---|
+| Maratona | 490 a.C. | Ateniesi e Plateesi contro Impero persiano |
+| Termopili | 480 a.C. | Coalizione greca guidata da Sparta contro Impero persiano |
+| Leuttra | 371 a.C. | Tebani e alleati contro Spartani e alleati |
+| Trebbia | 218 a.C. | Cartaginesi contro Repubblica romana |
+| Canne | 216 a.C. | Cartaginesi contro Repubblica romana |
+| Zama | 202 a.C. | Cartaginesi contro Repubblica romana |
+| Cinoscefale | 197 a.C. | Regno di Macedonia contro Repubblica romana |
+| Adrianopoli | 378 d.C. | Goti contro Romani d’Oriente |
+| Campi Catalaunici | 451 d.C. | Unni e alleati contro coalizione romano-visigota |
+| Dara | 530 d.C. | Impero sasanide contro Impero bizantino |
+| Yarmuk | 636 d.C. | Califfato dei Rashidun contro Impero bizantino |
+| Poitiers / Tours | 732 d.C. | Omayyadi di al-Andalus contro Franchi e Aquitani |
+| Hastings | 1066 d.C. | Normanni contro Anglosassoni |
+| Hattin | 1187 d.C. | Ayyubidi contro Regno di Gerusalemme |
+| Bannockburn | 1314 d.C. | Scozzesi di Roberto I contro Inglesi di Edoardo II |
+| Crécy | 1346 d.C. | Inglesi contro Francesi e alleati genovesi |
+| Agincourt | 1415 d.C. | Inglesi contro Francesi |
 
 Le schede storiche forniscono un inquadramento divulgativo degli eventi.
 Le ricostruzioni e le interpretazioni sono sintetiche e, quando
