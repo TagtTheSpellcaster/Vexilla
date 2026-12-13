@@ -1,10 +1,10 @@
 # Vexilla — Regole e Strategia
 
-**Versione del regolamento:** 1.4.9  
+**Versione del documento:** 2.4.0  
 **Gioco:** Vexilla — Ancient and Fantasy Wargame  
 **Licenza del software:** GNU General Public License v3.0
 
-Questo documento descrive le regole implementate nella versione 1.4.9. Le sezioni strategiche contengono consigli tattici dedotti dalle meccaniche effettive del programma: non sono regole aggiuntive.
+Questo documento accompagna Vexilla 2.4.0. Le sezioni sulle meccaniche descrivono il sistema di gioco; le sezioni strategiche contengono consigli tattici dedotti dalle meccaniche implementate e non costituiscono regole aggiuntive.
 
 ## 1. Obiettivo della battaglia
 
@@ -314,24 +314,67 @@ Il Generale ha due funzioni fondamentali:
 
 La perdita del Generale determina immediatamente la sconfitta della fazione, indipendentemente dal numero di unità ancora presenti.
 
-## 12. Eserciti disponibili
+## 12. Eserciti disponibili e composizione dei roster
 
-### 12.1 Storico Antico
+Vexilla 2.4.0 mette a disposizione **28 roster selezionabili**: 25 appartenenti all'ambientazione Storico Antico e 3 all'ambientazione Fantasy. Ogni roster contiene **12 unità**, una delle quali svolge il ruolo di Generale ed è contrassegnata nel gioco dal simbolo ★. La tabella riporta la composizione effettiva definita nel codice del programma; i numeri indicano quante unità di ciascun tipo sono presenti nella formazione iniziale.
 
-- **Legione Romana (Polibiana)**
-- **Falange Ellenistica (Macedone)**
-- **Orda della Steppa (Parti / Unni)**
-- **Impero Persiano (Achemenide)**
-- **Guerrieri Galli / Germani**
-- **Normanni / Feudali (XI secolo)**
+### 12.1 Roster Storico Antico
 
-### 12.2 Fantasy
+| Esercito | Composizione del roster (12 unità) |
+|---|---|
+| **Legione Romana (Polibiana)** | Fanteria Pesante (BD) × 6 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 1; Schermagliatori (PS) × 2 |
+| **Esercito Cartaginese (Annibale)** | Fanteria Pesante (BD) × 3 — Generale; Picchieri / Falange (PK) × 2; Cavalleria Pesante (KN) × 1; Cavalleria Leggera (LH) × 2; Schermagliatori (PS) × 2; Elefanti da guerra (EL) × 2 |
+| **Inglesi e Gallesi (XIV sec.)** | Fanteria Pesante (BD) × 5 — Generale; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 5; Schermagliatori (PS) × 1 |
+| **Esercito Scozzese (Robert Bruce, XIV sec.)** | Fanteria Pesante (BD) × 2; Picchieri / Falange (PK) × 7 — Generale; Cavalleria Pesante (KN) × 1; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 1 |
+| **Esercito Reale Francese (XIV sec.)** | Fanteria Pesante (BD) × 2; Cavalleria Pesante (KN) × 5 — Generale; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 2 |
+| **Esercito del Regno di Gerusalemme (XII sec.)** | Fanteria Pesante (BD) × 3; Cavalleria Pesante (KN) × 4 — Generale; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 2 |
+| **Esercito Ayyubide (Saladino, XII sec.)** | Cavalleria Pesante (KN) × 3 — Generale; Cavalleria Leggera (LH) × 6; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 1 |
+| **Balestrieri Genovesi (XIV sec.)** | Fanteria Pesante (BD) × 2; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 7 — Generale; Schermagliatori (PS) × 2 |
+| **Falange Ellenistica (Macedone)** | Picchieri / Falange (PK) × 6 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 1; Schermagliatori (PS) × 2 |
+| **Esercito Tebano (Epaminonda, IV sec. a.C.)** | Fanteria Pesante (BD) × 7 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 1; Schermagliatori (PS) × 2 |
+| **Esercito Spartano e Alleati (IV sec. a.C.)** | Fanteria Pesante (BD) × 7 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 1; Schermagliatori (PS) × 2 |
+| **Orda della Steppa (Parti / Unni)** | Cavalleria Pesante (KN) × 3 — Generale; Cavalleria Leggera (LH) × 5; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 2 |
+| **Impero Persiano (Achemenide)** | Fanteria Pesante (BD) × 3 — Generale; Cavalleria Pesante (KN) × 1; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 4; Schermagliatori (PS) × 3 |
+| **Guerrieri Galli / Germani** | Fanteria Pesante (BD) × 6 — Generale; Cavalleria Pesante (KN) × 3; Schermagliatori (PS) × 3 |
+| **Normanni / Feudali (XI sec.)** | Fanteria Pesante (BD) × 3; Cavalleria Pesante (KN) × 4 — Generale; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 2 |
+| **Romani Tardoimperiali (IV sec.)** | Fanteria Pesante (BD) × 5 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 2; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 1 |
+| **Goti (IV sec.)** | Fanteria Pesante (BD) × 3; Cavalleria Pesante (KN) × 4 — Generale; Cavalleria Leggera (LH) × 2; Arcieri / Balestrieri (BW) × 1; Schermagliatori (PS) × 2 |
+| **Visigoti (V sec.)** | Fanteria Pesante (BD) × 4 — Generale; Cavalleria Pesante (KN) × 3; Cavalleria Leggera (LH) × 2; Arcieri / Balestrieri (BW) × 1; Schermagliatori (PS) × 2 |
+| **Unni (V sec.)** | Cavalleria Pesante (KN) × 1; Cavalleria Leggera (LH) × 7 — Generale; Arcieri / Balestrieri (BW) × 3; Schermagliatori (PS) × 1 |
+| **Coalizione Romano-Visigota (451)** | Fanteria Pesante (BD) × 4 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 2; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 2 |
+| **Esercito Bizantino (VI-VII sec.)** | Fanteria Pesante (BD) × 4 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 2; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 2 |
+| **Impero Sasanide (VI sec.)** | Fanteria Pesante (BD) × 2; Cavalleria Pesante (KN) × 4 — Generale; Cavalleria Leggera (LH) × 3; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 1 |
+| **Califfato dei Rashidun (VII sec.)** | Fanteria Pesante (BD) × 2; Cavalleria Pesante (KN) × 3 — Generale; Cavalleria Leggera (LH) × 4; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 1 |
+| **Franchi (VIII sec.)** | Fanteria Pesante (BD) × 6 — Generale; Cavalleria Pesante (KN) × 2; Cavalleria Leggera (LH) × 1; Arcieri / Balestrieri (BW) × 1; Schermagliatori (PS) × 2 |
+| **Omayyadi di al-Andalus (VIII sec.)** | Fanteria Pesante (BD) × 1; Cavalleria Pesante (KN) × 4 — Generale; Cavalleria Leggera (LH) × 4; Arcieri / Balestrieri (BW) × 2; Schermagliatori (PS) × 1 |
 
-- **Regno della Luce**
-- **Orde dell'Abisso**
-- **Coven Silvestre (Elfi e Arcani)**
+### 12.2 Roster Fantasy
 
-Le formazioni hanno composizioni differenti: la scelta dell'esercito determina quali tipologie di unità sono disponibili e la loro disposizione iniziale.
+| Esercito | Composizione del roster (12 unità) |
+|---|---|
+| **Regno della Luce** | Fanteria Pesante (BD) × 2; Picchieri / Falange (PK) × 3; Cavalleria Pesante (KN) × 2; Arcieri / Balestrieri (BW) × 1; Schermagliatori (PS) × 1; Eroe / Campione (HERO) × 1 — Generale; Creatura Volante (FLY) × 1; Mago / Arcanista (MAG) × 1 |
+| **Orde dell'Abisso** | Fanteria Pesante (BD) × 3; Picchieri / Falange (PK) × 1; Cavalleria Pesante (KN) × 1; Cavalleria Leggera (LH) × 1; Schermagliatori (PS) × 2; Eroe / Campione (HERO) × 1 — Generale; Mostro / Behemoth (BEH) × 1; Creatura Volante (FLY) × 1; Mago / Arcanista (MAG) × 1 |
+| **Coven Silvestre (Elfi & Arcani)** | Cavalleria Leggera (LH) × 2; Arcieri / Balestrieri (BW) × 4; Schermagliatori (PS) × 3; Eroe / Campione (HERO) × 1 — Generale; Creatura Volante (FLY) × 1; Mago / Arcanista (MAG) × 1 |
+
+### 12.3 Codici delle unità
+
+I codici tra parentesi identificano le tipologie impiegate nei roster. Le denominazioni e le caratteristiche di gioco sono quelle descritte nella sezione 9.
+
+| Codice | Tipologia |
+|---|---|
+| BD | Fanteria Pesante |
+| PK | Picchieri / Falange |
+| KN | Cavalleria Pesante |
+| LH | Cavalleria Leggera |
+| BW | Arcieri / Balestrieri |
+| PS | Schermagliatori |
+| EL | Elefanti da guerra |
+| HERO | Eroe / Campione |
+| BEH | Mostro / Behemoth |
+| FLY | Creatura Volante |
+| MAG | Mago / Arcanista |
+
+La composizione riportata è quella del roster completo selezionabile nelle partite procedurali. Gli scenari storici precostruiti possono invece utilizzare formazioni specifiche definite per la singola battaglia.
 
 ## 13. Modalità di gioco
 
@@ -354,11 +397,50 @@ Il salvataggio conserva i dati della mappa, le impostazioni della partita, la po
 
 ---
 
+## 15. Scenari storici
+
+Oltre alla generazione procedurale, Vexilla include 17 scenari storici precostruiti. Ogni scenario utilizza una mappa, due eserciti e uno schieramento definiti per quella battaglia. Quando è selezionato uno scenario storico, le fazioni sono determinate dallo scenario e i selettori degli eserciti non sono modificabili.
+
+| Battaglia | Data | Eserciti coinvolti |
+|---|---:|---|
+| Maratona | 490 a.C. | Ateniesi e Plateesi contro Impero persiano |
+| Termopili | 480 a.C. | Coalizione greca guidata da Sparta contro Impero persiano |
+| Leuttra | 371 a.C. | Tebani e alleati contro Spartani e alleati |
+| Trebbia | 218 a.C. | Cartaginesi contro Repubblica romana |
+| Canne | 216 a.C. | Cartaginesi contro Repubblica romana |
+| Zama | 202 a.C. | Cartaginesi contro Repubblica romana |
+| Cinoscefale | 197 a.C. | Regno di Macedonia contro Repubblica romana |
+| Adrianopoli | 378 d.C. | Goti contro Romani d’Oriente |
+| Campi Catalaunici | 451 d.C. | Unni e alleati contro coalizione romano-visigota |
+| Dara | 530 d.C. | Impero sasanide contro Impero bizantino |
+| Yarmuk | 636 d.C. | Califfato dei Rashidun contro Impero bizantino |
+| Poitiers / Tours | 732 d.C. | Omayyadi di al-Andalus contro Franchi e Aquitani |
+| Hastings | 1066 d.C. | Normanni contro Anglosassoni |
+| Hattin | 1187 d.C. | Ayyubidi contro Regno di Gerusalemme |
+| Bannockburn | 1314 d.C. | Scozzesi di Roberto I contro Inglesi di Edoardo II |
+| Crécy | 1346 d.C. | Inglesi contro Francesi e alleati genovesi |
+| Agincourt | 1415 d.C. | Inglesi contro Francesi |
+
+Le mappe storiche sono ricostruzioni tattiche schematiche, non carte topografiche in scala. La disposizione delle unità rappresenta uno schieramento di gioco coerente con lo scenario, non una ricostruzione esaustiva o incontrovertibile della posizione di ogni reparto.
+
+## 16. Schede storiche
+
+Ogni scenario storico dispone di una scheda consultabile tramite il pulsante **«La battaglia»**, visualizzato quando si seleziona una battaglia storica.
+
+La scheda comprende:
+
+- **Contesto:** inquadramento storico e politico dell’evento.
+- **Schieramenti:** identificazione degli eserciti contrapposti.
+- **Svolgimento:** descrizione cronologica della battaglia, articolata in tre fasi.
+- **Esito e conseguenze:** risultato militare e principali ripercussioni storiche.
+
+Le schede hanno funzione divulgativa e di approfondimento. Le ricostruzioni sintetizzano gli eventi sulla base delle informazioni storiche disponibili; dove le fonti sono controverse o incomplete, i dettagli non devono essere interpretati come certezze documentarie.
+
 # Strategie per vincere
 
-I consigli seguenti derivano dalle regole e dai valori implementati in Vexilla 1.4.9. Non garantiscono la vittoria: i risultati dei combattimenti dipendono anche dai dadi.
+I consigli seguenti derivano dalle regole e dai valori implementati in Vexilla 2.4.0. Non garantiscono la vittoria: i risultati dei combattimenti dipendono anche dai dadi.
 
-## 15. Proteggere il Generale
+## 17. Proteggere il Generale
 
 La perdita del Generale conclude immediatamente la partita. Non conviene quindi esporlo per ottenere un vantaggio locale.
 
@@ -369,7 +451,7 @@ La perdita del Generale conclude immediatamente la partita. Non conviene quindi 
 
 Il Generale non è soltanto un'unità da proteggere: è anche il centro logistico del sistema PIP.
 
-## 16. Conservare i PIP
+## 18. Conservare i PIP
 
 I PIP sono una risorsa limitata e casuale, compresa tra uno e sei per turno.
 
@@ -381,7 +463,7 @@ I PIP sono una risorsa limitata e casuale, compresa tra uno e sei per turno.
 
 Il combattimento è gratuito in termini di PIP: quando un attacco valido è disponibile, può essere conveniente risolverlo prima di spendere i punti comando in altre manovre.
 
-## 17. Mantenere una linea coerente
+## 19. Mantenere una linea coerente
 
 Una linea continua riduce le possibilità che il nemico raggiunga il fianco o il retro delle unità.
 
@@ -392,7 +474,7 @@ Una linea continua riduce le possibilità che il nemico raggiunga il fianco o il
 
 Il supporto alleato può aggiungere fino a +2 al fattore di combattimento. Le unità adiacenti non sono quindi soltanto una barriera fisica: contribuiscono direttamente alla difesa.
 
-## 18. Cercare i fianchi e il retro
+## 20. Cercare i fianchi e il retro
 
 Gli attacchi laterali e posteriori aumentano il punteggio dell'attaccante:
 
@@ -408,7 +490,7 @@ Per sfruttarli:
 
 Un attacco alle spalle può trasformare un combattimento equilibrato in uno scontro nettamente favorevole.
 
-## 19. Sfruttare le alture
+## 21. Sfruttare le alture
 
 Collina e Altura Ripida forniscono +1 in combattimento all'unità che le occupa e bloccano la linea di vista.
 
@@ -419,7 +501,7 @@ Collina e Altura Ripida forniscono +1 in combattimento all'unità che le occupa 
 
 L'Altura Ripida costa 2,0 punti movimento, quindi può essere utile pianificare l'avanzata prima del contatto.
 
-## 20. Impiegare correttamente le unità leggere
+## 22. Impiegare correttamente le unità leggere
 
 LH, PS e FLY possono disimpegnarsi dalle Zone di Controllo nemiche. Questa capacità permette loro di evitare combattimenti sfavorevoli e cambiare settore.
 
@@ -430,7 +512,7 @@ LH, PS e FLY possono disimpegnarsi dalle Zone di Controllo nemiche. Questa capac
 
 La mobilità è il loro vantaggio principale: sprecarla in uno scontro frontale riduce il loro valore tattico.
 
-## 21. Proteggere arcieri e maghi
+## 23. Proteggere arcieri e maghi
 
 BW e MAG possono attaccare senza spendere PIP, ma hanno fattori di combattimento base relativamente bassi.
 
@@ -442,7 +524,7 @@ BW e MAG possono attaccare senza spendere PIP, ma hanno fattori di combattimento
 
 Gli attacchi a distanza sono utili per indebolire o eliminare unità senza esporre direttamente i tiratori.
 
-## 22. Usare il terreno per rallentare il nemico
+## 24. Usare il terreno per rallentare il nemico
 
 I terreni difficili possono impedire a una formazione di raggiungere il fronte nel turno previsto.
 
@@ -453,7 +535,7 @@ I terreni difficili possono impedire a una formazione di raggiungere il fronte n
 
 I fiumi sono particolarmente importanti: senza ponte o guado, molte unità non possono attraversarli.
 
-## 23. Concentrare la forza
+## 25. Concentrare la forza
 
 Il sistema premia la superiorità locale attraverso il supporto e gli attacchi da fianco.
 
@@ -464,7 +546,7 @@ Il sistema premia la superiorità locale attraverso il supporto e gli attacchi d
 
 Concentrare le forze su un bersaglio aumenta le possibilità di superare il suo punteggio e ottenere un arretramento o una distruzione.
 
-## 24. Sfruttare le ritirate forzate
+## 26. Sfruttare le ritirate forzate
 
 Un'unità sconfitta in combattimento arretra se trova una casella valida. Se non può arretrare, viene distrutta.
 
@@ -475,7 +557,7 @@ Un'unità sconfitta in combattimento arretra se trova una casella valida. Se non
 
 Non è sempre necessario ottenere un punteggio doppio: anche una vittoria semplice può eliminare il bersaglio se la ritirata è impossibile.
 
-## 25. Gestire la soglia delle perdite
+## 27. Gestire la soglia delle perdite
 
 La quarta perdita determina la rotta dell'esercito.
 
@@ -486,7 +568,7 @@ La quarta perdita determina la rotta dell'esercito.
 
 La vittoria può arrivare eliminando il Generale oppure raggiungendo quattro perdite: entrambe le condizioni devono guidare le priorità tattiche.
 
-## 26. Priorità operative consigliate
+## 28. Priorità operative consigliate
 
 Una sequenza di valutazione utile durante il turno è:
 
@@ -523,7 +605,7 @@ Una sequenza di valutazione utile durante il turno è:
 
 ## Nota sulla versione
 
-Questo regolamento è riferito al comportamento del programma **Vexilla 1.4.9**. In caso di differenze tra questo documento e una versione successiva del software, fanno fede le meccaniche effettivamente implementate in quella versione.
+Questo documento è riferito al comportamento del programma **Vexilla 2.4.0**. In caso di differenze tra il testo e il software, fanno fede le meccaniche effettivamente implementate nella versione distribuita.
 
 ---
 
