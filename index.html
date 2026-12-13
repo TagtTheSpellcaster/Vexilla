@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vexilla — Ancient and Fantasy Wargame 2.4.0</title>
+    <title>Vexilla — Ancient and Fantasy Wargame 2.4.4</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@
                 <h1 class="text-sm font-bold tracking-tight text-slate-100 flex items-center gap-2">
                     Vexilla — Ancient and Fantasy Wargame
                     <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                        v2.4.0
+                        v2.4.4
                     </span>
                 </h1>
                 <p class="text-[11px] leading-tight text-slate-400 hidden sm:block">Griglia Esagonale Flat-Top · Comando PIP · Combattimento, Fantasy & AI</p>
@@ -2460,13 +2460,13 @@
             },
             THERMOPYLAE: {
                 title: 'Termopili', date: '480 a.C. · Seconda guerra persiana', sides: 'Coalizione greca guidata da Sparta contro Impero persiano',
-                context: 'Durante l’invasione di Serse, una coalizione greca tentò di bloccare l’avanzata persiana nel ristretto passaggio costiero delle Termopili. La posizione riduceva il vantaggio numerico persiano e impediva di aggirare facilmente la linea greca.',
+                context: 'Durante l’invasione di Serse, una coalizione greca tentò di bloccare l’avanzata persiana nel ristretto passaggio costiero delle Termopili. La posizione riduceva il vantaggio numerico persiano e impediva di aggirare facilmente la linea greca. La mappa schematizza il corridoio tra rilievi e costa: la barriera blu sul lato orientale rappresenta il mare e le zone umide come ostacolo di gioco, non un fiume identificabile.',
                 course: 'Per due giorni i Greci respinsero gli assalti frontali nel passo. Un abitante locale, Efialte, indicò ai Persiani un sentiero montano che consentiva di aggirare la posizione. Leonida congedò gran parte degli alleati e rimase con un contingente di Spartani, Tespiesi e altri Greci, che combatté fino alla distruzione o alla ritirata finale.',
                 outcome: 'La retroguardia greca fu annientata, ma la resistenza contribuì a guadagnare tempo per la coalizione. La battaglia divenne un simbolo della difesa contro un avversario numericamente superiore.',
                 pattern: 'pass', phases: [
                     ['Il blocco del passo', 'La linea greca occupa il tratto più stretto: il terreno limita la possibilità di attacco frontale persiano.'],
                     ['Assalti respinti', 'Le ondate persiane non riescono a sfondare la posizione difensiva greca.'],
-                    ['Aggiramento sul sentiero', 'Una colonna persiana percorre il sentiero montano e minaccia il retro della posizione greca.']]
+                    ['Aggiramento sul sentiero', 'Una colonna persiana percorre il sentiero montano dell’Anopea e minaccia il retro della posizione greca. Il percorso è richiamato nella descrizione, non riprodotto come itinerario topografico esatto.']]
             },
             LEUCTRA: {
                 title: 'Leuttra', date: '371 a.C. · Egemonia tebana', sides: 'Tebani e alleati contro Spartani e alleati',
@@ -2490,12 +2490,12 @@
             },
             CANNAE: {
                 title: 'Canne', date: '216 a.C. · Seconda guerra punica', sides: 'Cartaginesi contro Repubblica romana',
-                context: 'Dopo una serie di sconfitte romane, i consoli schierarono a Canne un esercito molto numeroso, puntando sulla massa della fanteria. Annibale scelse una formazione flessibile, con il centro avanzato e le ali composte da reparti più solidi e dalla cavalleria.',
+                context: 'Dopo una serie di sconfitte romane, i consoli schierarono a Canne un esercito molto numeroso, puntando sulla massa della fanteria. Annibale dispose al centro Galli e Iberi in una formazione sporgente, mentre la fanteria africana, più disciplinata, occupava i due settori laterali. La cavalleria proteggeva le ali. Nella mappa le diverse componenti della fanteria sono distinte soprattutto dalla posizione, non da una tipologia di unità separata.',
                 course: 'Il centro cartaginese arretrò progressivamente sotto la pressione romana, assumendo una forma concava. Le ali cartaginesi resistettero e la cavalleria sconfisse quella romana, prima di tornare sul campo. La fanteria romana, avanzata in profondità, venne attaccata sui fianchi e poi alle spalle: la manovra produsse un accerchiamento quasi completo.',
                 outcome: 'Canne fu una delle più gravi sconfitte della storia romana. Annibale non riuscì tuttavia a costringere Roma alla resa e la guerra proseguì per altri anni.',
                 pattern: 'double', phases: [
-                    ['Centro cartaginese avanzato', 'Il centro più elastico dei Cartaginesi affronta la massa romana; la cavalleria protegge le ali.'],
-                    ['Centro concavo', 'Il centro arretra sotto la pressione romana, mentre le ali cartaginesi resistono e iniziano a chiudere verso l’interno.'],
+                    ['Centro cartaginese avanzato', 'La fanteria gallica e iberica forma un saliente centrale; i reparti africani sono arretrati sui due lati. La cavalleria protegge le ali.'],
+                    ['Centro concavo', 'Il centro gallico-iberico arretra sotto la pressione romana, mentre la fanteria africana sui fianchi mantiene la posizione e inizia a convergere verso l’interno.'],
                     ['Accerchiamento', 'La fanteria africana converge dai due fianchi sulla massa delle legioni; il centro ibero-gallico le tiene impegnate frontalmente. La cavalleria cartaginese rientra da nord e chiude il varco alle spalle.']]
             },
             ZAMA: {
@@ -2510,13 +2510,13 @@
             },
             CYNOSCEPHALAE: {
                 title: 'Cinoscefale', date: '197 a.C. · Seconda guerra macedonica', sides: 'Regno di Macedonia contro Repubblica romana',
-                context: 'Roma e Macedonia si affrontarono in Tessaglia, su un terreno collinare irregolare. Le due armate entrarono in contatto in modo progressivo, senza che l’intero schieramento macedone potesse dispiegarsi in modo uniforme.',
+                context: 'Roma e Macedonia si affrontarono in Tessaglia, su un terreno collinare irregolare. Le due armate entrarono in contatto in modo progressivo: la destra macedone riuscì a formare una falange compatta, mentre la sinistra non era ancora completamente schierata. La mappa rende questa differenza con una formazione densa su un settore e reparti sparsi e arretrati sull’altro; non ricostruisce l’esatta posizione topografica delle unità.',
                 course: 'Una parte della falange macedone riuscì a respingere i Romani sul proprio settore, ma l’ala opposta era ancora in fase di schieramento e risultò vulnerabile. Un tribuno romano, secondo la tradizione, distaccò una parte delle truppe vittoriose e la condusse contro il fianco o il retro della falange impegnata. La formazione macedone perse coesione.',
                 outcome: 'La vittoria romana accelerò la fine dell’influenza macedone sulla Grecia. La battaglia evidenziò le difficoltà della falange su terreno irregolare e contro reparti capaci di manovrare autonomamente.',
                 pattern: 'brokenline', phases: [
-                    ['Contatto su terreno ondulato', 'Le due armate si incontrano mentre parte della falange macedone non è ancora completamente schierata.'],
-                    ['Successo locale macedone', 'Una porzione della falange respinge i Romani, ma il resto della linea resta disarticolato.'],
-                    ['Attacco sul fianco', 'Reparti romani si staccano dal settore vincente e colpiscono la falange sul fianco o alle spalle.']]
+                    ['Contatto su terreno ondulato', 'Le due armate entrano in contatto in modo progressivo: la destra macedone è già ordinata, mentre la sinistra è ancora in fase di dispiegamento.'],
+                    ['Successo locale macedone', 'La falange compatta della destra respinge il settore romano antistante; la sinistra incompleta non riesce a sostenere l’urto.'],
+                    ['Attacco sul fianco', 'Una parte delle truppe romane vittoriose si distacca e colpisce sul fianco o alle spalle la falange impegnata. La mappa schematizza questa manovra con un reparto romano avanzato sul fianco.']]
             },
             ADRIANOPLE: {
                 title: 'Adrianopoli', date: '378 d.C. · Tarda antichità', sides: 'Goti contro Romani d’Oriente',
@@ -2742,11 +2742,19 @@
                     grid.getByOffset(14, 5).terrain = TERRAIN_TYPES.UNDULATING;
                     grid.getByOffset(14, 6).terrain = TERRAIN_TYPES.UNDULATING;
                 } else if (scenarioId === 'THERMOPYLAE') {
+                    // Termopili: rilievi a ovest, corridoio centrale e costa a est.
+                    // RIVER è usato come proxy meccanico per mare/zone umide:
+                    // la mappa non pretende di ricostruire la linea di costa antica.
                     for (let r = 0; r < meta.rows; r++) {
                         for (let c = 0; c <= 3; c++) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.STEEP_HILL;
-                        for (let c = 9; c < meta.cols; c++) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.RIVER;
+                        for (let c = 10; c < meta.cols; c++) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.RIVER;
                     }
-                    for (let r = 0; r < meta.rows; r++) grid.getByOffset(6, r).hasRoad = true;
+                    // Sentiero montano schematico dell'Anopea: terreno difficile,
+                    // non una via di movimento esatta né una seconda strada carrabile.
+                    for (const [c, r] of [[2,3],[3,4],[4,5],[3,6],[2,7]]) {
+                        grid.getByOffset(c, r).terrain = TERRAIN_TYPES.ROUGH;
+                    }
+                    for (let r = 0; r < meta.rows; r++) grid.getByOffset(7, r).hasRoad = true;
                 } else if (scenarioId === 'CYNOSCEPHALAE') {
                     for (let c = 2; c <= 13; c++) {
                         const ridgeRow = c < 8 ? 5 : 6;
@@ -2786,7 +2794,7 @@
                     // rilievi laterali. Le opere campali di Belisario non hanno
                     // una classe dedicata e sono solo suggerite da fasce accidentate.
                     for (let c = 2; c <= 13; c++) {
-                        if (![6,7,8,9].includes(c)) grid.getByOffset(c, 5).terrain = TERRAIN_TYPES.ROUGH;
+                        if (![6,7,8,9].includes(c)) grid.getByOffset(c, 7).terrain = TERRAIN_TYPES.ROUGH;
                     }
                     for (let r = 3; r <= 8; r++) {
                         grid.getByOffset(1, r).terrain = TERRAIN_TYPES.HILL;
@@ -2966,18 +2974,18 @@
                     // dell'attraversamento romano. Le rive sono rese difficili;
                     // un corso d'acqua minore con copertura vegetale simboleggia
                     // il nascondiglio dell'imboscata di Magone dietro la linea romana.
+                    // Il Trebbia è alle spalle dei Romani: Sempronio aveva già
+                    // fatto attraversare il fiume alle truppe prima dello scontro.
                     for (let c = 0; c < meta.cols; c++) {
-                        grid.getByOffset(c, 5).terrain = TERRAIN_TYPES.RIVER;
-                        if (c % 3 !== 1) grid.getByOffset(c, 6).terrain = TERRAIN_TYPES.RIVER;
+                        grid.getByOffset(c, 11).terrain = TERRAIN_TYPES.RIVER;
                     }
                     for (let c = 3; c <= 12; c++) {
                         grid.getByOffset(c, 4).terrain = TERRAIN_TYPES.ROUGH;
                         grid.getByOffset(c, 7).terrain = TERRAIN_TYPES.ROUGH;
                     }
-                    // Alveo secondario incassato e coperto, a sud della linea romana.
+                    // Copertura e avvallamento sul fianco/retro romano per l'imboscata di Magone.
                     for (let c = 10; c <= 13; c++) {
                         grid.getByOffset(c, 10).terrain = TERRAIN_TYPES.WOODS;
-                        grid.getByOffset(c, 11).terrain = TERRAIN_TYPES.ROUGH;
                     }
                 }
 
@@ -2993,8 +3001,8 @@
                             north: [
                                 { type: 'BD', col: 6, row: 2 }, { type: 'BD', col: 7, row: 2, isGeneral: true },
                                 { type: 'BD', col: 8, row: 2 }, { type: 'BD', col: 9, row: 2 },
-                                { type: 'KN', col: 5, row: 3 }, { type: 'KN', col: 10, row: 3 },
-                                { type: 'KN', col: 4, row: 2 }, { type: 'KN', col: 11, row: 2 },
+                                { type: 'KN', col: 5, row: 0 }, { type: 'KN', col: 10, row: 0 },
+                                { type: 'KN', col: 4, row: 1 }, { type: 'KN', col: 11, row: 1 },
                                 { type: 'LH', col: 3, row: 3 }, { type: 'LH', col: 12, row: 3 },
                                 { type: 'PS', col: 5, row: 2 }, { type: 'PS', col: 10, row: 2 }
                             ],
@@ -3095,8 +3103,8 @@
                                 { type: 'BD', col: 4, row: 9 }, { type: 'BD', col: 5, row: 9 },
                                 { type: 'BD', col: 6, row: 9 }, { type: 'BD', col: 7, row: 9, isGeneral: true },
                                 { type: 'BD', col: 8, row: 9 }, { type: 'BD', col: 9, row: 9 },
-                                { type: 'BD', col: 10, row: 9 }, { type: 'KN', col: 3, row: 8 },
-                                { type: 'KN', col: 11, row: 8 }, { type: 'PS', col: 4, row: 10 },
+                                { type: 'BD', col: 10, row: 9 }, { type: 'BD', col: 3, row: 9 },
+                                { type: 'BD', col: 11, row: 9 }, { type: 'PS', col: 4, row: 10 },
                                 { type: 'PS', col: 10, row: 10 }, { type: 'BW', col: 7, row: 10 }
                             ]
                         };
@@ -3139,28 +3147,34 @@
                         };
                     case 'CANNAE':
                         return {
+                            // Nord: Annibale. Centro gallico-iberico sporgente;
+                            // fanteria africana sui due fianchi, cavalleria alle ali.
+                            // Le classi africane e gallico-iberiche restano BD: la
+                            // distinzione è resa dalla posizione, non da statistiche inventate.
                             north: [
-                                { type: 'BD', col: 7, row: 2, isGeneral: true },
-                                { type: 'BD', col: 6, row: 2 },
-                                { type: 'BD', col: 8, row: 2 },
-                                { type: 'BD', col: 9, row: 2 },
-                                { type: 'BD', col: 6, row: 1 },
-                                { type: 'BD', col: 7, row: 1 },
-                                { type: 'BD', col: 8, row: 1 },
-                                { type: 'PS', col: 5, row: 2 },
-                                { type: 'PS', col: 10, row: 2 },
-                                { type: 'KN', col: 3, row: 2 },
-                                { type: 'LH', col: 12, row: 2 },
-                                { type: 'LH', col: 13, row: 2 }
+                                { type: 'BD', col: 7, row: 4, isGeneral: true },
+                                { type: 'BD', col: 6, row: 4 },
+                                { type: 'BD', col: 8, row: 4 },
+                                { type: 'BD', col: 4, row: 3 },
+                                { type: 'BD', col: 5, row: 3 },
+                                { type: 'BD', col: 9, row: 3 },
+                                { type: 'BD', col: 10, row: 3 },
+                                { type: 'PS', col: 5, row: 4 },
+                                { type: 'PS', col: 9, row: 4 },
+                                { type: 'KN', col: 2, row: 3 },
+                                { type: 'LH', col: 13, row: 3 },
+                                { type: 'LH', col: 12, row: 4 }
                             ],
+                            // Sud: massa legionaria profonda, veliti in avanguardia.
+                            // La cavalleria romana presidia le ali.
                             south: [
                                 { type: 'BD', col: 7, row: 9, isGeneral: true },
-                                { type: 'PS', col: 6, row: 9 },
-                                { type: 'PS', col: 8, row: 9 },
-                                { type: 'PS', col: 5, row: 9 },
-                                { type: 'PS', col: 9, row: 9 },
-                                { type: 'BD', col: 4, row: 10 },
-                                { type: 'BD', col: 10, row: 10 },
+                                { type: 'PS', col: 6, row: 8 },
+                                { type: 'PS', col: 8, row: 8 },
+                                { type: 'PS', col: 5, row: 8 },
+                                { type: 'PS', col: 9, row: 8 },
+                                { type: 'BD', col: 4, row: 9 },
+                                { type: 'BD', col: 10, row: 9 },
                                 { type: 'BD', col: 6, row: 10 },
                                 { type: 'BD', col: 8, row: 10 },
                                 { type: 'KN', col: 3, row: 9 },
@@ -3195,29 +3209,34 @@
                         };
                     case 'CYNOSCEPHALAE':
                         return {
+                            // Nord: Filippo V. Destra macedone (a est nella mappa)
+                            // già formata e profonda; sinistra ancora disordinata.
                             north: [
-                                { type: 'PK', col: 7, row: 2, isGeneral: true },
-                                { type: 'PK', col: 6, row: 2 },
-                                { type: 'PK', col: 8, row: 2 },
-                                { type: 'PK', col: 5, row: 2 },
-                                { type: 'PK', col: 9, row: 2 },
-                                { type: 'PK', col: 7, row: 1 },
-                                { type: 'KN', col: 4, row: 2 },
-                                { type: 'KN', col: 10, row: 2 },
-                                { type: 'LH', col: 3, row: 2 },
-                                { type: 'PS', col: 11, row: 2 },
-                                { type: 'PS', col: 6, row: 1 },
-                                { type: 'BW', col: 8, row: 1 }
+                                { type: 'PK', col: 10, row: 4, isGeneral: true },
+                                { type: 'PK', col: 9, row: 4 },
+                                { type: 'PK', col: 11, row: 4 },
+                                { type: 'PK', col: 12, row: 4 },
+                                { type: 'PK', col: 10, row: 3 },
+                                { type: 'PK', col: 4, row: 2 },
+                                { type: 'KN', col: 8, row: 3 },
+                                { type: 'KN', col: 12, row: 3 },
+                                { type: 'LH', col: 7, row: 2 },
+                                { type: 'PS', col: 3, row: 2 },
+                                { type: 'PS', col: 5, row: 3 },
+                                { type: 'BW', col: 6, row: 2 }
                             ],
+                            // Sud: linea manipolare romana sfalsata; il reparto
+                            // avanzato sul fianco destro simboleggia il distacco
+                            // di una parte delle truppe contro la falange impegnata.
                             south: [
                                 { type: 'BD', col: 7, row: 9, isGeneral: true },
                                 { type: 'BD', col: 6, row: 9 },
                                 { type: 'BD', col: 8, row: 9 },
                                 { type: 'BD', col: 5, row: 9 },
-                                { type: 'BD', col: 9, row: 9 },
-                                { type: 'BD', col: 7, row: 10 },
+                                { type: 'BD', col: 9, row: 8 },
+                                { type: 'BD', col: 12, row: 7 },
                                 { type: 'PS', col: 4, row: 9 },
-                                { type: 'PS', col: 10, row: 9 },
+                                { type: 'PS', col: 10, row: 8 },
                                 { type: 'KN', col: 3, row: 9 },
                                 { type: 'KN', col: 11, row: 9 },
                                 { type: 'LH', col: 12, row: 9 },
@@ -3256,16 +3275,16 @@
                             // Nord: Annibale. Elefanti in avanguardia, mercenari,
                             // contingenti africani e veterani; cavalleria sulle ali.
                             north: [
-                                { type: 'EL', col: 6, row: 3 },
-                                { type: 'EL', col: 9, row: 3 },
-                                { type: 'PS', col: 5, row: 4 },
-                                { type: 'PS', col: 10, row: 4 },
+                                { type: 'EL', col: 6, row: 7 },
+                                { type: 'EL', col: 9, row: 7 },
+                                { type: 'PS', col: 5, row: 6 },
+                                { type: 'PS', col: 10, row: 6 },
                                 { type: 'BD', col: 6, row: 5 },
                                 { type: 'BD', col: 7, row: 5 },
                                 { type: 'BD', col: 8, row: 5 },
-                                { type: 'PK', col: 7, row: 6 },
-                                { type: 'PK', col: 8, row: 6 },
-                                { type: 'BD', col: 7, row: 7, isGeneral: true },
+                                { type: 'PK', col: 7, row: 4 },
+                                { type: 'PK', col: 8, row: 4 },
+                                { type: 'BD', col: 7, row: 3, isGeneral: true },
                                 { type: 'LH', col: 13, row: 5 },
                                 { type: 'KN', col: 2, row: 5 }
                             ],
@@ -3288,18 +3307,21 @@
                         };
                     case 'CRECY':
                         return {
-                            // Nord: Edoardo III. Uomini d'arme appiedati al centro,
-                            // arcieri gallesi/inglesi sui fianchi e schermagliatori.
+                            // Nord: Edoardo III. Gli arcieri sono schierati in avanti,
+                            // soprattutto sulle ali; gli uomini d'arme appiedati
+                            // occupano il centro e una seconda linea più arretrata.
+                            // La profondità è espressa dal punto di vista del Nord:
+                            // righe maggiori = più vicine al nemico.
                             north: [
-                                { type: 'BW', col: 3, row: 3 },
-                                { type: 'BW', col: 5, row: 2 },
-                                { type: 'BW', col: 6, row: 2 },
-                                { type: 'BW', col: 9, row: 2 },
-                                { type: 'BW', col: 10, row: 2 },
+                                { type: 'BW', col: 3, row: 4 },
+                                { type: 'BW', col: 5, row: 4 },
+                                { type: 'BW', col: 6, row: 4 },
+                                { type: 'BW', col: 9, row: 4 },
+                                { type: 'BW', col: 10, row: 4 },
                                 { type: 'BD', col: 6, row: 3 },
                                 { type: 'BD', col: 7, row: 3, isGeneral: true },
                                 { type: 'BD', col: 8, row: 3 },
-                                { type: 'BD', col: 7, row: 4 },
+                                { type: 'BD', col: 7, row: 2 },
                                 { type: 'PS', col: 4, row: 3 },
                                 { type: 'PS', col: 11, row: 3 },
                                 { type: 'LH', col: 12, row: 3 }
@@ -3467,16 +3489,20 @@
                         };
                     case 'HASTINGS':
                         return {
+                            // Nord: Normanni. Gli arcieri occupano la linea avanzata;
+                            // la fanteria segue e la cavalleria pesante è tenuta
+                            // più indietro come forza mobile. Per il Nord, le righe
+                            // maggiori sono quelle più vicine agli Anglosassoni.
                             north: [
-                                { type: 'KN', col: 7, row: 2, isGeneral: true },
-                                { type: 'KN', col: 6, row: 2 },
-                                { type: 'KN', col: 8, row: 2 },
-                                { type: 'KN', col: 5, row: 2 },
-                                { type: 'BD', col: 6, row: 1 },
-                                { type: 'BD', col: 7, row: 1 },
-                                { type: 'BD', col: 8, row: 1 },
                                 { type: 'BW', col: 7, row: 3 },
                                 { type: 'BW', col: 8, row: 3 },
+                                { type: 'BD', col: 6, row: 2 },
+                                { type: 'BD', col: 7, row: 2 },
+                                { type: 'BD', col: 8, row: 2 },
+                                { type: 'KN', col: 7, row: 1, isGeneral: true },
+                                { type: 'KN', col: 6, row: 1 },
+                                { type: 'KN', col: 8, row: 1 },
+                                { type: 'KN', col: 5, row: 1 },
                                 { type: 'LH', col: 9, row: 2 },
                                 { type: 'PS', col: 4, row: 2 },
                                 { type: 'PS', col: 10, row: 2 }
