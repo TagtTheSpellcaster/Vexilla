@@ -44,25 +44,25 @@ modalità giocatore contro giocatore.
 
 Gli scenari disponibili sono:
 
-  Battaglia                  Data
-  ------------------- -----------
-  Maratona               490 a.C.
-  Termopili              480 a.C.
-  Leuttra                371 a.C.
-  Trebbia                218 a.C.
-  Canne                  216 a.C.
-  Zama                   202 a.C.
-  Cinoscefale            197 a.C.
-  Adrianopoli            378 d.C.
-  Campi Catalaunici      451 d.C.
-  Dara                   530 d.C.
-  Yarmuk                 636 d.C.
-  Poitiers / Tours       732 d.C.
-  Hastings              1066 d.C.
-  Hattin                1187 d.C.
-  Bannockburn           1314 d.C.
-  Crécy                 1346 d.C.
-  Agincourt             1415 d.C.
+| Battaglia             | Data      |
+|-----------------------|-----------|
+| Maratona              | 490 a.C.  |
+| Termopili             | 480 a.C.  |
+| Leuttra               | 371 a.C.  |
+| Trebbia               | 218 a.C.  |
+| Canne                 | 216 a.C.  |
+| Zama                  | 202 a.C.  |
+| Cinoscefale           | 197 a.C.  |
+| Adrianopoli           | 378 d.C.  |
+| Campi Catalaunici     | 451 d.C.  |
+| Dara                  | 530 d.C.  |
+| Yarmuk                | 636 d.C.  |
+| Poitiers / Tours      | 732 d.C.  |
+| Hastings              | 1066 d.C. |
+| Hattin                | 1187 d.C. |
+| Bannockburn           | 1314 d.C. |
+| Crécy                 | 1346 d.C. |
+| Agincourt             | 1415 d.C. |
 
 Le schede storiche forniscono un inquadramento divulgativo degli eventi.
 Le ricostruzioni e le interpretazioni sono sintetiche e, quando
