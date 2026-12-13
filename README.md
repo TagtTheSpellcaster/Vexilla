@@ -1,6 +1,6 @@
 # Vexilla
 
-![Version](https://img.shields.io/badge/version-2.4.0-blue)
+![Version](https://img.shields.io/badge/version-2.4.4-blue)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
 ![Technology](https://img.shields.io/badge/technology-HTML%20%2F%20CSS%20%2F%20JavaScript-yellow)
