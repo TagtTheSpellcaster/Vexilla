@@ -1,161 +1,108 @@
-# Vexilla — Ancient and Fantasy Wargame
+# Vexilla
 
-[![Version](https://img.shields.io/badge/version-1.4.9-blue.svg)](https://github.com/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Platform](https://img.shields.io/badge/platform-Web-orange.svg)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+![Version](https://img.shields.io/badge/version-2.4.0-blue)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue)
+![Platform](https://img.shields.io/badge/platform-Web-orange)
+![Technology](https://img.shields.io/badge/technology-HTML%20%2F%20CSS%20%2F%20JavaScript-yellow)
 
-**Vexilla** è un wargame tattico a turni ambientato in scenari storici antichi e in contesti fantasy. Il gioco utilizza una mappa esagonale sulla quale due eserciti si affrontano attraverso movimenti, manovre, combattimenti e gestione del terreno.
-
-L'applicazione è realizzata in HTML, CSS e JavaScript ed è utilizzabile direttamente in un browser.
-
-[Puoi giocarci qui](https://tagtthespellcaster.github.io/Vexilla/)
+**Vexilla -- Ancient and Fantasy Wargame** è un wargame tattico da
+browser basato su una griglia esagonale flat-top. Permette di giocare
+battaglie in ambientazione storica antica e medievale oppure fantasy,
+contro un avversario controllato dall'intelligenza artificiale o in
+modalità giocatore contro giocatore.
 
 ## Caratteristiche
 
-- Campo di battaglia basato su griglia esagonale.
-- Due ambientazioni: **Storico Antico** e **Fantasy**.
-- Generazione procedurale delle mappe tramite seed.
-- Scenari storici predefiniti.
-- Differenti dimensioni del campo di battaglia.
-- Biomi e tipologie di terreno con effetti su movimento, combattimento e visibilità.
-- Schieramento automatico degli eserciti.
-- Modalità giocatore contro IA, con comportamento tattico o aggressivo.
-- Modalità locale per due giocatori.
-- Sistema di attivazione delle unità basato sui PIP e sul lancio di un dado.
-- Movimento, orientamento e combattimento delle unità.
-- Attacchi a distanza e combattimenti ravvicinati.
-- Linea di vista, zone di controllo e modificatori del terreno.
-- Cronaca degli scontri.
-- Legende dinamiche per terreni e composizione degli eserciti.
-- Salvataggio ed esportazione delle partite in formato JSON.
-- Ripristino delle partite precedentemente salvate.
+-   **Griglia esagonale** con visualizzazione della plancia su canvas.
+-   **Due ambientazioni:** Storico Antico e Fantasy.
+-   **Generazione procedurale** del campo di battaglia, con scelta del
+    seme (*seed*) e del tipo di ambiente.
+-   **Scenari storici precostruiti:** 17 battaglie, dalla Maratona (490
+    a.C.) ad Agincourt (1415 d.C.).
+-   **Roster distinti** per le diverse fazioni e selezione degli
+    eserciti nelle partite procedurali.
+-   **Schieramenti prestabiliti** negli scenari storici.
+-   **Comando a PIP:** tiro di 1d6 per determinare i Punti Iniziativa
+    disponibili nel turno.
+-   **Movimento e orientamento delle unità** sulla griglia, con costi di
+    comando e regole legate alla distanza dal generale.
+-   **Combattimento tattico** con tipologie di unità e interazioni con
+    il terreno.
+-   **Terreni differenti**, tra cui pianure, colline, boschi, aree aride
+    e fiumi, con effetti sulle possibilità di movimento e combattimento.
+-   **Avversario AI** con modalità tattica e aggressiva, oltre alla
+    modalità PvP.
+-   **Annullamento dell'ultima mossa** e ricentramento della plancia.
+-   **Zoom e spostamento della mappa**.
+-   **Salvataggio ed esportazione** dello stato della battaglia in
+    formato JSON e successivo ripristino tramite importazione.
+-   **Schede storiche** consultabili per ogni battaglia, con contesto,
+    schieramenti, svolgimento articolato in tre fasi, esito e
+    conseguenze.
 
-## Ambientazioni e scenari
+## Scenari storici
 
-### Storico Antico
+Gli scenari disponibili sono:
 
-Sono disponibili diversi eserciti ispirati a formazioni storiche:
+  Battaglia                  Data
+  ------------------- -----------
+  Maratona               490 a.C.
+  Termopili              480 a.C.
+  Leuttra                371 a.C.
+  Trebbia                218 a.C.
+  Canne                  216 a.C.
+  Zama                   202 a.C.
+  Cinoscefale            197 a.C.
+  Adrianopoli            378 d.C.
+  Campi Catalaunici      451 d.C.
+  Dara                   530 d.C.
+  Yarmuk                 636 d.C.
+  Poitiers / Tours       732 d.C.
+  Hastings              1066 d.C.
+  Hattin                1187 d.C.
+  Bannockburn           1314 d.C.
+  Crécy                 1346 d.C.
+  Agincourt             1415 d.C.
 
-- Legione Romana (Polibiana)
-- Falange Ellenistica (Macedone)
-- Orda della Steppa (Parti / Unni)
-- Impero Persiano (Achemenide)
-- Guerrieri Galli / Germani
-- Normanni / Feudali (XI secolo)
+Le schede storiche forniscono un inquadramento divulgativo degli eventi.
+Le ricostruzioni e le interpretazioni sono sintetiche e, quando
+necessario, segnalano la presenza di questioni storiografiche discusse.
 
-Gli scenari storici predefiniti comprendono:
+## Avvio
 
-- Battaglia di Canne (216 a.C.)
-- Passo delle Termopili (480 a.C.)
-- Battaglia di Cinoscefale (197 a.C.)
-- Battaglia di Maratona (490 a.C.)
-- Battaglia di Hastings (1066 d.C.)
+Vexilla è realizzato come applicazione web autonoma. Per utilizzarlo:
 
-### Fantasy
+1.  Scarica il file HTML del progetto.
+2.  Apri `vexilla_ancient_and_fantasy_wargame_2.4.0.html` con un browser
+    moderno.
+3.  Scegli l'ambientazione, la modalità di gioco e gli eserciti oppure
+    seleziona uno scenario storico.
+4.  Avvia la battaglia e utilizza i controlli di comando per impartire
+    gli ordini.
 
-Sono disponibili eserciti appartenenti all'ambientazione fantasy:
-
-- Regno della Luce
-- Orde dell'Abisso
-- Coven Silvestre (Elfi e Arcani)
-
-## Tipologie di unità
-
-Gli eserciti possono comprendere dieci archetipi:
-
-| Codice | Tipologia |
-|---|---|
-| BD | Fanteria Pesante |
-| PK | Picchieri / Falange |
-| KN | Cavalleria Pesante |
-| LH | Cavalleria Leggera |
-| BW | Arcieri / Balestrieri |
-| PS | Schermagliatori |
-| HERO | Eroe / Campione |
-| BEH | Mostro / Behemoth |
-| FLY | Creatura Volante |
-| MAG | Mago / Arcanista |
-
-Ogni tipologia possiede caratteristiche specifiche di combattimento, movimento e gittata. Alcune unità dispongono inoltre di abilità particolari, come il volo, il terrore o gli attacchi magici.
-
-## Terreni
-
-Il campo di battaglia comprende otto tipologie di terreno:
-
-- Pianura Aperta
-- Terreno Ondulato
-- Collina
-- Altura Ripida
-- Bosco Fitto
-- Terreno Accidentato
-- Fiume Profondo
-- Guado Fluviale
-
-Le caratteristiche del terreno influenzano i costi di movimento, la difesa, la linea di vista e le possibilità di attraversamento. La mappa visualizza inoltre strade, ponti e zone di schieramento.
-
-## Modalità di gioco
-
-**1 giocatore contro IA**
-
-Il giocatore controlla uno degli eserciti, mentre l'altro è gestito dall'intelligenza artificiale. Sono disponibili due comportamenti:
-
-- Tattico
-- Aggressivo
-
-**2 giocatori locali**
-
-Due giocatori possono affrontarsi sullo stesso dispositivo, controllando alternativamente le rispettive fazioni.
-
-## Generazione delle mappe
-
-Le mappe procedurali sono generate a partire da un seed configurabile. Utilizzando lo stesso seed e le medesime impostazioni è possibile riprodurre la generazione della mappa.
-
-Le dimensioni disponibili sono:
-
-- 12 × 9 — Rapida
-- 16 × 12 — Standard
-- 18 × 14 — Ampia
-
-È inoltre possibile selezionare il bioma e configurare la profondità dello schieramento, dove previsto.
+Non è richiesto un processo di compilazione.
 
 ## Salvataggi
 
-Le partite possono essere esportate in formato JSON e successivamente ripristinate.
+La funzione **Salva / Carica JSON** consente di esportare lo stato della
+partita in un file `.json` e di ripristinarlo successivamente tramite
+importazione.
 
-Il salvataggio conserva le impostazioni della partita, la configurazione della mappa, le unità, le posizioni, lo stato del turno, le perdite e la cronaca degli scontri.
+## Tecnologie
 
-## Requisiti
-
-- Browser moderno con supporto JavaScript.
-- Connessione Internet per il caricamento delle dipendenze esterne.
-
-L'applicazione utilizza Tailwind CSS tramite CDN e i caratteri Inter e JetBrains Mono tramite Google Fonts.
-
-Non è richiesto un backend per l'esecuzione del gioco.
-
-## Installazione ed esecuzione
-
-Vexilla è un'applicazione web statica.
-
-1. Scaricare o clonare il repository.
-2. Aprire il file HTML principale con un browser moderno.
-
-In alternativa, è possibile pubblicare il file su GitHub Pages o su un altro servizio di hosting statico.
-
-## Versione
-
-**1.4.9**
+-   HTML
+-   CSS
+-   JavaScript
+-   Canvas 2D
+-   SVG per gli elementi dell'interfaccia
 
 ## Licenza
 
-Questo progetto è distribuito secondo i termini della **GNU General Public License v3.0**.
+Questo progetto è distribuito secondo i termini della **GNU General
+Public License v3.0**. Consulta il file `LICENSE` per il testo completo
+della licenza.
 
-Consultare il file [LICENSE](LICENSE) per il testo completo della licenza.
+------------------------------------------------------------------------
 
-https://www.gnu.org/licenses/gpl-3.0.html
-
----
-
-**OFFICINA DEGLI ENIGMI**  
+**OFFICINA DEGLI ENIGMI**\
 Copyright © 2026 by Alessandro Valli

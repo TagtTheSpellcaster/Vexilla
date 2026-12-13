@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vexilla — Ancient and Fantasy Wargame</title>
+    <title>Vexilla — Ancient and Fantasy Wargame 2.4.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,16 +32,28 @@
             background: #475569;
         }
         canvas {
-            touch-action: manipulation;
+            touch-action: none;
+            transform-origin: center center;
+            will-change: transform;
+        }
+        @media (min-width: 1024px) {
+            html, body { height: 100%; }
+            body { height: 100dvh; min-height: 0; overflow: hidden; }
+            body > main { min-height: 0; overflow: hidden; }
+            body > main > section,
+            body > main > aside { min-height: 0; }
+            body > main > section { overflow: hidden; }
+            body > main > aside { overflow-y: auto; overscroll-behavior: contain; }
+            #canvas-container { min-height: 0; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden">
+<body class="h-full flex flex-col overflow-x-hidden">
 
     <!-- Intestazione Principale -->
-    <header class="bg-slate-900/95 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 backdrop-blur">
+    <header class="bg-slate-900/95 border-b border-slate-800 px-4 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 sticky top-0 z-30 backdrop-blur">
         <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
                     <line x1="12" y1="22" x2="12" y2="12"></line>
@@ -49,34 +61,34 @@
                 </svg>
             </div>
             <div>
-                <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 flex items-center gap-2">
+                <h1 class="text-sm font-bold tracking-tight text-slate-100 flex items-center gap-2">
                     Vexilla — Ancient and Fantasy Wargame
                     <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                        v1.4.9
+                        v2.4.0
                     </span>
                 </h1>
-                <p class="text-xs text-slate-400 hidden sm:block">Griglia Esagonale Flat-Top · Comando PIP · Combattimento, Fantasy & AI</p>
+                <p class="text-[11px] leading-tight text-slate-400 hidden sm:block">Griglia Esagonale Flat-Top · Comando PIP · Combattimento, Fantasy & AI</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap">
-            <select id="select-era" class="bg-slate-800 border border-violet-500/50 rounded-lg px-2.5 py-1 text-xs font-semibold text-violet-300 focus:outline-none focus:border-violet-400" title="Ambientazione eserciti">
+        <div class="flex items-center gap-1.5 flex-wrap">
+            <select id="select-era" class="bg-slate-800 border border-violet-500/50 rounded-lg px-2 py-1 text-[11px] font-semibold text-violet-300 focus:outline-none focus:border-violet-400" title="Ambientazione eserciti">
                 <option value="HISTORICAL" selected>Storico Antico</option>
                 <option value="FANTASY">Fantasy</option>
             </select>
-            <select id="select-game-mode" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-amber-300 focus:outline-none focus:border-amber-500" title="Modalità di partita">
+            <select id="select-game-mode" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-semibold text-amber-300 focus:outline-none focus:border-amber-500" title="Modalità di partita">
                 <option value="AI_TACTICAL" selected>1P vs AI (Tattica)</option>
                 <option value="AI_AGGRESSIVE">1P vs AI (Aggressiva)</option>
                 <option value="PVP">2 Giocatori (Locale)</option>
             </select>
-            <button id="btn-swap-sides" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-500/40 text-xs font-semibold transition flex items-center gap-1" title="Scambia ruolo tra Nord (Blu) e Sud (Rosso)">
+            <button id="btn-swap-sides" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-500/40 text-xs font-semibold transition flex items-center gap-1" title="Scambia ruolo tra Nord (Blu) e Sud (Rosso)">
                 ⇄ Tu: Nord (Blu)
             </button>
-            <span id="validation-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span id="validation-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 Plancia Valida
             </span>
-            <button id="btn-instructions" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-semibold transition flex items-center gap-1.5">
+            <button id="btn-instructions" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-semibold transition flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
                     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -84,7 +96,7 @@
                 </svg>
                 Istruzioni
             </button>
-            <button id="btn-export-json" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+            <button id="btn-export-json" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
@@ -96,80 +108,82 @@
     </header>
 
     <!-- Area Principale -->
-    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 max-w-[1600px] w-full mx-auto">
+    <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 max-w-[1800px] w-full mx-auto">
 
-        <!-- Colonna Plancia & Barra Comando Turno -->
-        <section class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3">
-
-            <!-- Barra Comando Turno & PIP -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <span id="turn-faction-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/40">
+        <!-- Pannello comandi laterale sinistro -->
+        <aside id="game-controls-panel" class="lg:col-span-3 flex flex-col gap-2 min-h-0 overflow-y-auto pr-1">
+            <div class="grid grid-cols-3 gap-2 shrink-0">
+                <button id="btn-roll-pip" class="w-full px-2 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] transition flex items-center justify-center gap-1 shadow whitespace-nowrap">
+                    <span>🎲 Tira 1d6 PIP</span>
+                </button>
+                <button id="btn-end-turn" class="w-full px-2 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-[11px] transition whitespace-nowrap">
+                    Fine Turno ➔
+                </button>
+                <button id="btn-undo-move" disabled class="w-full px-2 py-2 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 font-semibold text-[11px] transition whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed" title="Annulla l'ultima mossa (Ctrl+Z)">
+                    ↶ Annulla mossa
+                </button>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-lg space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Stato della Battaglia</h2>
+                <div class="space-y-2">
+                    <span id="turn-faction-badge" class="px-2 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/40 whitespace-nowrap">
                         Turno 1 · Esercito Nord (Blu)
                     </span>
-                    <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 px-3 py-1 rounded-lg">
+                    <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg whitespace-nowrap">
                         <span class="text-xs text-slate-400">Comando:</span>
-                        <span id="pip-counter" class="font-mono text-sm font-bold text-amber-400">— (Tira 1d6)</span>
+                        <span id="pip-counter" class="font-mono text-xs font-bold text-amber-400">— (Tira 1d6)</span>
                     </div>
-                    <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg text-[11px] font-mono">
+                    <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg text-[10px] font-mono whitespace-nowrap">
                         <span class="text-slate-400">Perdite:</span>
                         <span id="loss-north" class="text-blue-400 font-bold">N 0/4</span>
                         <span class="text-slate-600">|</span>
                         <span id="loss-south" class="text-red-400 font-bold">S 0/4</span>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <select id="select-army-north" class="bg-slate-950 border border-blue-500/40 rounded-lg px-2 py-1 text-[11px] text-blue-300 focus:outline-none focus:border-blue-400" title="Composizione Esercito Nord"></select>
-                        <select id="select-army-south" class="bg-slate-950 border border-red-500/40 rounded-lg px-2 py-1 text-[11px] text-red-300 focus:outline-none focus:border-red-400" title="Composizione Esercito Sud"></select>
-                    </div>
                 </div>
-
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button id="btn-roll-pip" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow">
-                        <span>🎲 Tira 1d6 PIP</span>
-                    </button>
-                    <button id="btn-end-turn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition">
-                        Fine Turno ➔
-                    </button>
-                    <button id="btn-reset-armies" class="px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-400 border border-slate-800 text-xs transition" title="Ridispiega gli eserciti">
-                        ↺ Reset
-                    </button>
+                <div class="space-y-2">
+                    <label class="block text-[10px] text-blue-300 font-semibold">Esercito Nord</label>
+                    <select id="select-army-north" class="w-full bg-slate-950 border border-blue-500/40 rounded-lg px-2 py-2 text-[11px] text-blue-300 focus:outline-none focus:border-blue-400" title="Composizione Esercito Nord"></select>
+                    <label class="block text-[10px] text-red-300 font-semibold">Esercito Sud</label>
+                    <select id="select-army-south" class="w-full bg-slate-950 border border-red-500/40 rounded-lg px-2 py-2 text-[11px] text-red-300 focus:outline-none focus:border-red-400" title="Composizione Esercito Sud"></select>
                 </div>
+                <button id="btn-reset-armies" class="w-full px-2 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs transition" title="Ridispiega gli eserciti">↺ Ridisponi eserciti</button>
             </div>
-
-            <!-- Contenitore Canvas Esagonale -->
-            <div id="canvas-container" class="relative flex-1 min-h-[430px] sm:min-h-[540px] bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-xl">
-                <canvas id="hex-canvas" class="max-w-full max-h-full cursor-pointer"></canvas>
-
-                <!-- HUD Coordinate & Terreno (Hover) -->
-                <div id="hover-hud" class="absolute top-3 left-3 bg-slate-950/85 border border-slate-800/90 backdrop-blur-md rounded-xl px-3.5 py-2.5 pointer-events-none shadow-lg min-w-[215px]">
-                    <div class="flex items-center justify-between gap-4 text-[11px] font-mono text-slate-400 mb-0.5">
-                        <span id="hud-coords">q: —, r: —, s: —</span>
-                        <span id="hud-elevation">Alt: —</span>
-                    </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-lg shrink-0">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Informazioni Terreno</h2>
+                <div id="hover-hud" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-3 pointer-events-none shadow-lg min-w-0">
                     <div id="hud-terrain" class="text-sm font-semibold text-slate-100">Passa sul campo di battaglia</div>
                     <div id="hud-movecost" class="text-xs text-amber-400/90 mt-0.5">Costo movimento: —</div>
                     <div id="hud-unit" class="text-xs text-sky-300 mt-0.5 font-medium"></div>
                 </div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-lg">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Legenda operativa</h2>
+                <div class="space-y-2 text-[11px] text-slate-300">
+                    <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>Mossa Singola</div>
+                    <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>Gruppo Compatto (1 PIP)</div>
+                    <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>Ingaggio ZoC</div>
+                    <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>Bersaglio Attacco</div>
+                    <div class="font-mono text-[10px] text-slate-500 pt-1 border-t border-slate-800">F = Fronte · R = Retro</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Plancia centrale -->
+        <section class="lg:col-span-6 flex flex-col gap-3 min-h-0">
+            <!-- Contenitore Canvas Esagonale -->
+            <div id="canvas-container" class="relative flex-1 min-h-[300px] lg:min-h-0 bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center shadow-xl">
+                <button id="btn-center-board" type="button" class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-[11px] font-semibold shadow-lg" title="Ricentra la plancia senza modificare lo zoom">Centra mappa</button>
+                <canvas id="hex-canvas" class="max-w-full max-h-full cursor-grab"></canvas>
 
                 <!-- Notifica rapida ordini / errori PIP -->
                 <div id="action-toast" class="absolute top-3 right-3 max-w-xs bg-slate-950/90 border border-amber-500/40 text-amber-200 text-xs px-3.5 py-2 rounded-xl shadow-lg pointer-events-none opacity-0 transition-opacity duration-200">
                 </div>
 
-                <!-- Legenda Veloce Colori & Zone di Controllo -->
-                <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 border border-slate-800/80 backdrop-blur-md rounded-xl px-3.5 py-2 text-[11px] text-slate-300 pointer-events-none">
-                    <div class="flex items-center gap-3 flex-wrap">
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Mossa Singola</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Gruppo Compatto (1 PIP)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Ingaggio ZoC</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Bersaglio Attacco</span>
-                    </div>
-                    <span class="font-mono text-slate-400">F=Fronte · R=Retro · Passa su unità per scheda</span>
-                </div>
             </div>
         </section>
 
         <!-- Pannello Laterale: Generatore, Ispezione Unità/Esagono & Legenda -->
-        <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-3">
+        <aside class="lg:col-span-3 flex flex-col gap-3 min-h-0">
 
             <!-- Unità Selezionata & Controlli Ordini -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
@@ -245,8 +259,8 @@
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Campo di Battaglia</h2>
-                    <button id="btn-random-seed" class="text-xs text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1 transition">
-                        ↻ Casuale
+                    <button id="btn-random-seed" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
+                        ↻ Nuova mappa
                     </button>
                 </div>
 
@@ -255,12 +269,27 @@
                         <label class="block text-xs text-slate-400 mb-1">Scenario Storico o Procedurale</label>
                         <select id="select-scenario" class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-1.5 text-xs font-semibold text-amber-200 focus:outline-none focus:border-amber-400">
                             <option value="PROCEDURAL" selected>Campo Procedurale Casuale</option>
-                            <option value="CANNAE">Battaglia di Canne (216 a.C.)</option>
-                            <option value="THERMOPYLAE">Passo delle Termopili (480 a.C.)</option>
-                            <option value="CYNOSCEPHALAE">Battaglia di Cinoscefale (197 a.C.)</option>
                             <option value="MARATHON">Battaglia di Maratona (490 a.C.)</option>
+                            <option value="THERMOPYLAE">Passo delle Termopili (480 a.C.)</option>
+                            <option value="LEUCTRA">Battaglia di Leuttra (371 a.C.)</option>
+                            <option value="TREBBIA">Battaglia della Trebbia (218 a.C.)</option>
+                            <option value="CANNAE">Battaglia di Canne (216 a.C.)</option>
+                            <option value="ZAMA">Battaglia di Zama (202 a.C.)</option>
+                            <option value="CYNOSCEPHALAE">Battaglia di Cinoscefale (197 a.C.)</option>
+                            <option value="ADRIANOPLE">Battaglia di Adrianopoli (378 d.C.)</option>
+                            <option value="CATALAUNIAN">Battaglia dei Campi Catalaunici (451 d.C.)</option>
+                            <option value="DARA">Battaglia di Dara (530 d.C.)</option>
+                            <option value="YARMOUK">Battaglia dello Yarmuk (636 d.C.)</option>
+                            <option value="POITIERS">Battaglia di Poitiers / Tours (732 d.C.)</option>
                             <option value="HASTINGS">Battaglia di Hastings (1066 d.C.)</option>
+                            <option value="HATTIN">Battaglia di Hattin (1187 d.C.)</option>
+                            <option value="BANNOCKBURN">Battaglia di Bannockburn (1314 d.C.)</option>
+                            <option value="CRECY">Battaglia di Crécy (1346 d.C.)</option>
+                            <option value="AGINCOURT">Battaglia di Agincourt (1415 d.C.)</option>
                         </select>
+                        <button id="btn-battle-history" type="button" class="hidden mt-2 w-full px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/30 text-amber-200 text-xs font-semibold transition text-left">
+                            La battaglia: contesto storico e svolgimento
+                        </button>
                     </div>
 
                     <div id="procedural-controls" class="space-y-2.5">
@@ -470,6 +499,23 @@
         </div>
     </div>
 
+    <!-- Modale Storia della battaglia -->
+    <div id="battle-history-modal" class="fixed inset-0 bg-slate-950/60 z-[60] hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-700/80 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-700/70">
+                <div class="min-w-0">
+                    <h3 id="battle-history-title" class="text-base font-bold text-slate-100">La battaglia</h3>
+                    <p id="battle-history-subtitle" class="text-xs text-slate-400 mt-0.5">Contesto storico e svolgimento</p>
+                </div>
+                <button id="btn-close-battle-history" class="shrink-0 text-slate-300 hover:text-white text-sm px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition" aria-label="Chiudi">✕</button>
+            </div>
+            <div id="battle-history-content" class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm text-slate-200 leading-relaxed"></div>
+            <div class="px-5 py-3 border-t border-slate-700/70 flex justify-end">
+                <button id="btn-close-battle-history-footer" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">Torna alla battaglia</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modale Esportazione / Importazione JSON -->
     <div id="json-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col gap-4">
@@ -546,7 +592,7 @@
                 return {
                     format: 'VEXILLA_SAVE',
                     version: this.FORMAT_VERSION,
-                    appVersion: '1.4.9',
+                    appVersion: '1.5.7',
                     savedAt: new Date().toISOString(),
                     config: {
                         seed: controller.inputSeed.value.trim() || 'CANNAE-216',
@@ -583,6 +629,11 @@
                         cols: grid.cols,
                         rows: grid.rows
                     },
+                    roads: {
+                        mainSurface: grid.mainRoadSurface || 'EARTH',
+                        mainPath: (grid.roadPath || []).map(h => ({ q: h.q, r: h.r })),
+                        secondaryPath: (grid.secondaryRoadPath || []).map(h => ({ q: h.q, r: h.r }))
+                    },
                     units: battle.units.map(u => ({
                         id: u.id,
                         faction: u.faction,
@@ -602,6 +653,8 @@
                         moisture: h.moisture,
                         terrain: h.terrain.id,
                         hasRoad: !!h.hasRoad,
+                        roadKind: h.roadKind || null,
+                        roadSurface: h.roadSurface || null,
                         deployZone: h.deployZone || null
                     }))
                 };
@@ -684,6 +737,8 @@
 
                     targetHex.terrain = terrainObj;
                     targetHex.hasRoad = Boolean(hData.hasRoad);
+                    targetHex.roadKind = hData.roadKind === 'SECONDARY' ? 'SECONDARY' : (targetHex.hasRoad ? 'MAIN' : null);
+                    targetHex.roadSurface = hData.roadSurface === 'STONE' ? 'STONE' : (targetHex.hasRoad ? 'EARTH' : null);
                     targetHex.deployZone = hData.deployZone || null;
                     targetHex.elevation = (typeof hData.elevation === 'number' && Number.isFinite(hData.elevation))
                         ? Math.max(0, Math.min(1, hData.elevation))
@@ -691,6 +746,14 @@
                     targetHex.moisture = (typeof hData.moisture === 'number' && Number.isFinite(hData.moisture))
                         ? Math.max(0, Math.min(1, hData.moisture))
                         : 0.35;
+                }
+
+                // Ripristina i tracciati stradali ordinati (compatibile con i salvataggi precedenti).
+                if (data.roads && typeof data.roads === 'object') {
+                    const restorePath = list => Array.isArray(list) ? list.map(pos => pos && grid.getHex(pos.q, pos.r)).filter(Boolean) : [];
+                    grid.roadPath = restorePath(data.roads.mainPath);
+                    grid.secondaryRoadPath = restorePath(data.roads.secondaryPath);
+                    grid.mainRoadSurface = data.roads.mainSurface === 'STONE' ? 'STONE' : 'EARTH';
                 }
 
                 // Turno, fazione attiva, PIP e perdite
@@ -1151,6 +1214,16 @@
                 canRangedAttack: false,
                 desc: 'Fanteria leggera agile: muove a 1.0 nei boschi/accidentato e può sganciarsi dalle ZoC.'
             },
+            EL: {
+                id: 'EL',
+                name: 'Elefanti da guerra',
+                combat: 4,
+                move: 2,
+                range: 0,
+                canRangedAttack: false,
+                causesTerror: true,
+                desc: 'Elefanti da guerra: unità d’urto imponente; il loro impatto intimorisce gli avversari non eroici.'
+            },
             HERO: {
                 id: 'HERO',
                 name: 'Eroe / Campione',
@@ -1221,8 +1294,127 @@
                         { type: 'BW', colOffset: 2, rowOffset: 0 }
                     ]
                 },
+                CARTHAGINIAN: {
+                    name: 'Esercito Cartaginese (Annibale)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'PK', colOffset: -2, rowOffset: 1 },
+                        { type: 'PK', colOffset: 2, rowOffset: 1 },
+                        { type: 'PS', colOffset: -3, rowOffset: 1 },
+                        { type: 'PS', colOffset: 3, rowOffset: 1 },
+                        { type: 'EL', colOffset: -1, rowOffset: 0 },
+                        { type: 'EL', colOffset: 1, rowOffset: 0 },
+                        { type: 'LH', colOffset: -4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 4, rowOffset: 1 },
+                        { type: 'KN', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                ENGLISH_14C: {
+                    name: 'Inglesi e Gallesi (XIV sec.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BW', colOffset: -3, rowOffset: 1 },
+                        { type: 'BW', colOffset: -2, rowOffset: 0 },
+                        { type: 'BW', colOffset: -1, rowOffset: 0 },
+                        { type: 'BW', colOffset: 1, rowOffset: 0 },
+                        { type: 'BW', colOffset: 2, rowOffset: 0 },
+                        { type: 'PS', colOffset: 3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 4, rowOffset: 1 }
+                    ]
+                },
+                SCOTTISH_14C: {
+                    name: 'Esercito Scozzese (Robert Bruce, XIV sec.)',
+                    roster: [
+                        { type: 'PK', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'PK', colOffset: -1, rowOffset: 1 },
+                        { type: 'PK', colOffset: 1, rowOffset: 1 },
+                        { type: 'PK', colOffset: -2, rowOffset: 1 },
+                        { type: 'PK', colOffset: 2, rowOffset: 1 },
+                        { type: 'PK', colOffset: -1, rowOffset: 0 },
+                        { type: 'PK', colOffset: 1, rowOffset: 0 },
+                        { type: 'BD', colOffset: -3, rowOffset: 1 },
+                        { type: 'BD', colOffset: 3, rowOffset: 1 },
+                        { type: 'KN', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 3, rowOffset: 0 },
+                        { type: 'LH', colOffset: 4, rowOffset: 1 }
+                    ]
+                },
+                FRENCH_14C: {
+                    name: 'Esercito Reale Francese (XIV sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'KN', colOffset: -2, rowOffset: 1 },
+                        { type: 'KN', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: -3, rowOffset: 1 },
+                        { type: 'BD', colOffset: 3, rowOffset: 1 },
+                        { type: 'PS', colOffset: -4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 4, rowOffset: 1 },
+                        { type: 'BW', colOffset: -1, rowOffset: 0 },
+                        { type: 'BW', colOffset: 1, rowOffset: 0 },
+                        { type: 'LH', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                CRUSADER_12C: {
+                    name: 'Esercito del Regno di Gerusalemme (XII sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'KN', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: -1, rowOffset: 0 },
+                        { type: 'BD', colOffset: 1, rowOffset: 0 },
+                        { type: 'BW', colOffset: -3, rowOffset: 1 },
+                        { type: 'BW', colOffset: 3, rowOffset: 1 },
+                        { type: 'PS', colOffset: -4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                AYYUBID_12C: {
+                    name: 'Esercito Ayyubide (Saladino, XII sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'LH', colOffset: -2, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 1 },
+                        { type: 'LH', colOffset: -3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 3, rowOffset: 1 },
+                        { type: 'LH', colOffset: -1, rowOffset: 0 },
+                        { type: 'LH', colOffset: 1, rowOffset: 0 },
+                        { type: 'BW', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                GENOESE_CROSSBOW: {
+                    name: 'Balestrieri Genovesi (XIV sec.)',
+                    roster: [
+                        { type: 'BW', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BW', colOffset: -1, rowOffset: 1 },
+                        { type: 'BW', colOffset: 1, rowOffset: 1 },
+                        { type: 'BW', colOffset: -2, rowOffset: 1 },
+                        { type: 'BW', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: -3, rowOffset: 1 },
+                        { type: 'BD', colOffset: 3, rowOffset: 1 },
+                        { type: 'PS', colOffset: -1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 1, rowOffset: 0 },
+                        { type: 'BW', colOffset: -2, rowOffset: 0 },
+                        { type: 'BW', colOffset: 2, rowOffset: 0 },
+                        { type: 'LH', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
                 HELLENISTIC: {
-                    name: 'Falange Ellenistica (Macedone)',
+                    name: 'Falange Ellenistica (Macedone)', 
                     roster: [
                         { type: 'PK', colOffset: 0, rowOffset: 1, isGeneral: true },
                         { type: 'PK', colOffset: -1, rowOffset: 1 },
@@ -1236,6 +1428,40 @@
                         { type: 'PS', colOffset: 4, rowOffset: 1 },
                         { type: 'PS', colOffset: -2, rowOffset: 0 },
                         { type: 'BW', colOffset: 2, rowOffset: 0 }
+                    ]
+                },
+                THEBAN_4C: {
+                    name: 'Esercito Tebano (Epaminonda, IV sec. a.C.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 0, rowOffset: 0 },
+                        { type: 'BD', colOffset: -1, rowOffset: 0 },
+                        { type: 'KN', colOffset: -3, rowOffset: 1 },
+                        { type: 'KN', colOffset: 3, rowOffset: 1 },
+                        { type: 'PS', colOffset: -4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 0 }
+                    ]
+                },
+                SPARTAN_4C: {
+                    name: 'Esercito Spartano e Alleati (IV sec. a.C.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 0, rowOffset: 0 },
+                        { type: 'BD', colOffset: -1, rowOffset: 0 },
+                        { type: 'KN', colOffset: -3, rowOffset: 1 },
+                        { type: 'KN', colOffset: 3, rowOffset: 1 },
+                        { type: 'PS', colOffset: -4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 0 }
                     ]
                 },
                 STEPPE: {
@@ -1304,6 +1530,176 @@
                         { type: 'LH', colOffset: 3, rowOffset: 1 },
                         { type: 'PS', colOffset: -4, rowOffset: 1 },
                         { type: 'PS', colOffset: 4, rowOffset: 1 }
+                    ]
+                },
+                ROMAN_LATE_4C: {
+                    name: 'Romani Tardoimperiali (IV sec.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BW', colOffset: -3, rowOffset: 1 },
+                        { type: 'BW', colOffset: 3, rowOffset: 1 },
+                        { type: 'KN', colOffset: -2, rowOffset: 0 },
+                        { type: 'KN', colOffset: 2, rowOffset: 0 },
+                        { type: 'LH', colOffset: -4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                GOTHIC_4C: {
+                    name: 'Goti (IV sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'KN', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: -3, rowOffset: 1 },
+                        { type: 'BD', colOffset: 3, rowOffset: 1 },
+                        { type: 'LH', colOffset: -4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 4, rowOffset: 1 },
+                        { type: 'PS', colOffset: -2, rowOffset: 0 },
+                        { type: 'PS', colOffset: 2, rowOffset: 0 },
+                        { type: 'BW', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                VISIGOTH_5C: {
+                    name: 'Visigoti (V sec.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'KN', colOffset: 2, rowOffset: 1 },
+                        { type: 'KN', colOffset: -3, rowOffset: 1 },
+                        { type: 'KN', colOffset: 3, rowOffset: 1 },
+                        { type: 'LH', colOffset: -4, rowOffset: 1 },
+                        { type: 'LH', colOffset: 4, rowOffset: 1 },
+                        { type: 'PS', colOffset: -2, rowOffset: 0 },
+                        { type: 'PS', colOffset: 2, rowOffset: 0 },
+                        { type: 'BW', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                HUNNIC_5C: {
+                    name: 'Unni (V sec.)',
+                    roster: [
+                        { type: 'LH', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'LH', colOffset: -1, rowOffset: 1 },
+                        { type: 'LH', colOffset: 1, rowOffset: 1 },
+                        { type: 'LH', colOffset: -2, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 1 },
+                        { type: 'LH', colOffset: -3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 3, rowOffset: 1 },
+                        { type: 'BW', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 4, rowOffset: 1 },
+                        { type: 'BW', colOffset: -1, rowOffset: 0 },
+                        { type: 'KN', colOffset: 1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                ROMANO_GOTHIC_5C: {
+                    name: 'Coalizione Romano-Visigota (451)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'KN', colOffset: 2, rowOffset: 1 },
+                        { type: 'KN', colOffset: -3, rowOffset: 1 },
+                        { type: 'BW', colOffset: 3, rowOffset: 1 },
+                        { type: 'BW', colOffset: -4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 4, rowOffset: 1 },
+                        { type: 'PS', colOffset: -2, rowOffset: 0 },
+                        { type: 'LH', colOffset: 2, rowOffset: 0 },
+                        { type: 'LH', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                BYZANTINE_6C: {
+                    name: 'Esercito Bizantino (VI-VII sec.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'KN', colOffset: 2, rowOffset: 1 },
+                        { type: 'KN', colOffset: -3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 3, rowOffset: 1 },
+                        { type: 'LH', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 4, rowOffset: 1 },
+                        { type: 'BW', colOffset: -1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                SASANIAN_6C: {
+                    name: 'Impero Sasanide (VI sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'KN', colOffset: -2, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 1 },
+                        { type: 'LH', colOffset: -3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 3, rowOffset: 1 },
+                        { type: 'BW', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 4, rowOffset: 1 },
+                        { type: 'BD', colOffset: -1, rowOffset: 0 },
+                        { type: 'BD', colOffset: 1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                RASHIDUN_7C: {
+                    name: 'Califfato dei Rashidun (VII sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'LH', colOffset: -2, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 1 },
+                        { type: 'LH', colOffset: -3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 3, rowOffset: 1 },
+                        { type: 'BW', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 4, rowOffset: 1 },
+                        { type: 'BD', colOffset: -1, rowOffset: 0 },
+                        { type: 'BD', colOffset: 1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                FRANKISH_8C: {
+                    name: 'Franchi (VIII sec.)',
+                    roster: [
+                        { type: 'BD', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'BD', colOffset: -1, rowOffset: 1 },
+                        { type: 'BD', colOffset: 1, rowOffset: 1 },
+                        { type: 'BD', colOffset: -2, rowOffset: 1 },
+                        { type: 'BD', colOffset: 2, rowOffset: 1 },
+                        { type: 'BD', colOffset: -3, rowOffset: 1 },
+                        { type: 'KN', colOffset: 3, rowOffset: 1 },
+                        { type: 'KN', colOffset: -4, rowOffset: 1 },
+                        { type: 'PS', colOffset: 4, rowOffset: 1 },
+                        { type: 'PS', colOffset: -1, rowOffset: 0 },
+                        { type: 'BW', colOffset: 1, rowOffset: 0 },
+                        { type: 'LH', colOffset: 0, rowOffset: 0 }
+                    ]
+                },
+                UMAYYAD_8C: {
+                    name: 'Omayyadi di al-Andalus (VIII sec.)',
+                    roster: [
+                        { type: 'KN', colOffset: 0, rowOffset: 1, isGeneral: true },
+                        { type: 'KN', colOffset: -1, rowOffset: 1 },
+                        { type: 'KN', colOffset: 1, rowOffset: 1 },
+                        { type: 'KN', colOffset: -2, rowOffset: 1 },
+                        { type: 'LH', colOffset: 2, rowOffset: 1 },
+                        { type: 'LH', colOffset: -3, rowOffset: 1 },
+                        { type: 'LH', colOffset: 3, rowOffset: 1 },
+                        { type: 'LH', colOffset: -4, rowOffset: 1 },
+                        { type: 'BW', colOffset: 4, rowOffset: 1 },
+                        { type: 'BW', colOffset: -1, rowOffset: 0 },
+                        { type: 'PS', colOffset: 1, rowOffset: 0 },
+                        { type: 'BD', colOffset: 0, rowOffset: 0 }
                     ]
                 }
             },
@@ -1507,6 +1903,27 @@
                             <path d="M22 90 L14 96" stroke="${metalDark}" stroke-width="2"/>
                         `;
                         break;
+                    case 'EL':
+                        art = `
+                            <path d="M22 70 Q20 48 40 39 Q55 26 78 38 Q99 42 104 65 L101 91 Q88 105 53 103 L31 94 Z"
+                                  fill="#77766d" stroke="${outline}" stroke-width="4"/>
+                            <path d="M31 55 Q17 51 18 70 Q18 88 34 88 L42 80 Q34 73 37 63 Z"
+                                  fill="#8e8d82" stroke="${outline}" stroke-width="3"/>
+                            <path d="M86 45 Q105 41 110 58 L105 75 L96 78 L92 64 Z"
+                                  fill="#8e8d82" stroke="${outline}" stroke-width="3"/>
+                            <path d="M98 69 Q111 75 105 91 Q100 102 93 93 Q101 83 96 78 Z"
+                                  fill="#aaa89a" stroke="${outline}" stroke-width="3"/>
+                            <path d="M96 88 Q105 91 103 104" fill="none" stroke="#e7dfc8" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M43 89 L42 111 L53 111 L59 91 M78 91 L80 111 L91 111 L91 86"
+                                  fill="#66665f" stroke="${outline}" stroke-width="3"/>
+                            <path d="M44 40 Q35 27 43 20 Q55 16 61 34" fill="#77766d" stroke="${outline}" stroke-width="3"/>
+                            <path d="M56 35 L61 27 L68 37" fill="#c6bda8" stroke="${outline}" stroke-width="2"/>
+                            <circle cx="94" cy="57" r="3" fill="#171717"/>
+                            <path d="M47 45 Q64 36 83 47" fill="none" stroke="#b8b5a8" stroke-width="3" opacity=".8"/>
+                            <path d="M54 38 L55 25 L64 31 L71 21 L76 39" fill="${cloth}" stroke="${outline}" stroke-width="3"/>
+                            <path d="M58 38 L72 37 L78 54 L54 54 Z" fill="${gold}" stroke="${outline}" stroke-width="2"/>
+                        `;
+                        break;
                     case 'BEH':
                         art = `
                             <path d="M30 50 Q21 25 44 20 Q55 5 72 20 Q101 15 103 45 L111 78 L99 106 L81 114 L40 109 L21 85 Z"
@@ -1620,6 +2037,8 @@
                             moisture: 0.35,
                             terrain: TERRAIN_TYPES.PLAIN,
                             hasRoad: false,
+                            roadKind: null,
+                            roadSurface: null,
                             deployZone: null
                         };
                         this.hexMap.set(HexGrid.key(q, r), hex);
@@ -1794,35 +2213,91 @@
             }
 
             static applyRoadLayer(grid, rng) {
+                // DBA 3.0: una strada principale collega due margini opposti;
+                // una seconda strada, quando presente, deve incrociare o raggiungere la prima.
+                const mainPath = [];
                 let startCol = Math.floor(grid.cols / 2) + rng.int(-2, 2);
-                startCol = Math.max(2, Math.min(grid.cols - 3, startCol));
+                startCol = Math.max(1, Math.min(grid.cols - 2, startCol));
                 let curr = grid.getByOffset(startCol, 0);
-                const roadPath = [];
+                let previous = null;
 
                 while (curr) {
                     curr.hasRoad = true;
-                    roadPath.push(curr);
+                    curr.roadKind = 'MAIN';
+                    mainPath.push(curr);
                     if (curr.terrain.id === 'WOODS' || curr.terrain.id === 'ROUGH' || curr.terrain.id === 'STEEP_HILL') {
                         curr.terrain = TERRAIN_TYPES.PLAIN;
                     }
                     if (curr.row >= grid.rows - 1) break;
 
-                    // Avanzamento esclusivamente verso i vicini meridionali adiacenti (dir 3 = S, dir 2 = SE, dir 4 = SW)
-                    // Garantisce una catena continua di esagoni adiacenti senza passi orizzontali né doppi ponti
+                    const candidates = [];
                     const south = grid.getNeighborInDir(curr, 3);
                     const se = grid.getNeighborInDir(curr, 2);
                     const sw = grid.getNeighborInDir(curr, 4);
-
-                    const choices = [];
-                    if (south && south.row > curr.row) choices.push(south, south);
-                    if (se && se.row > curr.row && se.col <= grid.cols - 3) choices.push(se);
-                    if (sw && sw.row > curr.row && sw.col >= 2) choices.push(sw);
-
-                    if (choices.length === 0) break;
-                    curr = choices[rng.int(0, choices.length - 1)];
+                    // Prevalenza del percorso diritto; deviazioni limitate e non periodiche.
+                    if (south && south.row > curr.row) candidates.push(south, south, south, south);
+                    if (se && se.row > curr.row && se.col <= grid.cols - 2) candidates.push(se);
+                    if (sw && sw.row > curr.row && sw.col >= 1) candidates.push(sw);
+                    const valid = candidates.filter(h => h && h !== previous);
+                    if (!valid.length) break;
+                    previous = curr;
+                    curr = valid[rng.int(0, valid.length - 1)];
                 }
 
-                grid.roadPath = roadPath;
+                // 30% lastricata e 70% in terra battuta, secondo la distribuzione richiesta.
+                const mainSurface = rng.next() < 0.30 ? 'STONE' : 'EARTH';
+                for (const hex of mainPath) {
+                    hex.roadSurface = mainSurface;
+                }
+
+                // La seconda strada è facoltativa: circa metà delle mappe la include.
+                // Parte da un margine laterale e termina sulla strada principale.
+                const secondaryPath = [];
+                if (mainPath.length >= 5 && rng.next() < 0.48) {
+                    const targetIndex = rng.int(Math.floor(mainPath.length * 0.25), Math.floor(mainPath.length * 0.75));
+                    const target = mainPath[Math.max(1, Math.min(mainPath.length - 2, targetIndex))];
+                    const fromLeft = rng.next() < 0.5;
+                    let sideStart = grid.getByOffset(fromLeft ? 0 : grid.cols - 1, target.row);
+                    if (!sideStart) sideStart = grid.getByOffset(fromLeft ? 0 : grid.cols - 1, Math.floor(grid.rows / 2));
+
+                    // Ricerca BFS del percorso più breve dal margine laterale alla strada principale.
+                    const queue = [sideStart];
+                    const parent = new Map([[HexGrid.key(sideStart.q, sideStart.r), null]]);
+                    let found = false;
+                    while (queue.length && !found) {
+                        const node = queue.shift();
+                        if (node === target) { found = true; break; }
+                        const neighbors = grid.getNeighbors(node).slice().sort(() => rng.next() - 0.5);
+                        for (const next of neighbors) {
+                            const key = HexGrid.key(next.q, next.r);
+                            if (parent.has(key)) continue;
+                            // Il ramo deve procedere verso l'interno, senza risalire lungo il margine.
+                            if (fromLeft ? next.col < node.col : next.col > node.col) continue;
+                            parent.set(key, node);
+                            queue.push(next);
+                        }
+                    }
+                    if (found) {
+                        let node = target;
+                        while (node) {
+                            secondaryPath.push(node);
+                            node = parent.get(HexGrid.key(node.q, node.r));
+                        }
+                        secondaryPath.reverse();
+                        for (const hex of secondaryPath) {
+                            hex.hasRoad = true;
+                            if (!hex.roadKind) hex.roadKind = 'SECONDARY';
+                            if (!hex.roadSurface) hex.roadSurface = 'EARTH';
+                            if (hex.terrain.id === 'WOODS' || hex.terrain.id === 'ROUGH' || hex.terrain.id === 'STEEP_HILL') {
+                                hex.terrain = TERRAIN_TYPES.PLAIN;
+                            }
+                        }
+                    }
+                }
+
+                grid.roadPath = mainPath;
+                grid.secondaryRoadPath = secondaryPath;
+                grid.mainRoadSurface = mainSurface;
             }
 
             static isHexPassableForCategory(hex, category) {
@@ -1972,11 +2447,197 @@
          * 4. SCENARI STORICI AUTENTICI
          * ============================================================================
          */
+        const BATTLE_HISTORY = {
+            MARATHON: {
+                title: 'Maratona', date: '490 a.C. · Prima guerra persiana', sides: 'Ateniesi e Plateesi contro Impero persiano',
+                context: 'La spedizione persiana inviata da Dario I in Grecia sbarcò nella pianura di Maratona. Atene, sostenuta da Platea, affrontò l’esercito invasore lontano dalle mura della città. La tradizione attribuisce a Milziade un ruolo decisivo nella scelta di attaccare.',
+                course: 'I Greci avanzarono contro i Persiani e concentrarono una parte consistente delle forze sulle ali, assottigliando il centro. Dopo il contatto, il centro greco arretrò o cedette, mentre le ali riuscirono a prevalere. I reparti greci convergenti colpirono quindi i fianchi e il retro dello schieramento persiano. I dettagli esatti della manovra sono discussi, ma la vittoria ateniese è certa.',
+                outcome: 'La spedizione persiana fu respinta e Atene conservò la propria indipendenza. La battaglia non concluse il conflitto greco-persiano, che riprese con la grande invasione di Serse nel 480 a.C.',
+                pattern: 'wings', phases: [
+                    ['Schieramento sulla pianura', 'Le due armate si dispongono una di fronte all’altra; i Greci rafforzano le ali a scapito del centro.'],
+                    ['Urto e cedimento del centro', 'Il centro greco viene contenuto o respinto, mentre le ali ateniesi e plateesi prevalgono sui reparti persiani.'],
+                    ['Convergenza delle ali', 'Le ali greche si ripiegano verso l’interno e attaccano i fianchi dell’esercito persiano.']]
+            },
+            THERMOPYLAE: {
+                title: 'Termopili', date: '480 a.C. · Seconda guerra persiana', sides: 'Coalizione greca guidata da Sparta contro Impero persiano',
+                context: 'Durante l’invasione di Serse, una coalizione greca tentò di bloccare l’avanzata persiana nel ristretto passaggio costiero delle Termopili. La posizione riduceva il vantaggio numerico persiano e impediva di aggirare facilmente la linea greca.',
+                course: 'Per due giorni i Greci respinsero gli assalti frontali nel passo. Un abitante locale, Efialte, indicò ai Persiani un sentiero montano che consentiva di aggirare la posizione. Leonida congedò gran parte degli alleati e rimase con un contingente di Spartani, Tespiesi e altri Greci, che combatté fino alla distruzione o alla ritirata finale.',
+                outcome: 'La retroguardia greca fu annientata, ma la resistenza contribuì a guadagnare tempo per la coalizione. La battaglia divenne un simbolo della difesa contro un avversario numericamente superiore.',
+                pattern: 'pass', phases: [
+                    ['Il blocco del passo', 'La linea greca occupa il tratto più stretto: il terreno limita la possibilità di attacco frontale persiano.'],
+                    ['Assalti respinti', 'Le ondate persiane non riescono a sfondare la posizione difensiva greca.'],
+                    ['Aggiramento sul sentiero', 'Una colonna persiana percorre il sentiero montano e minaccia il retro della posizione greca.']]
+            },
+            LEUCTRA: {
+                title: 'Leuttra', date: '371 a.C. · Egemonia tebana', sides: 'Tebani e alleati contro Spartani e alleati',
+                context: 'La battaglia si svolse durante il conflitto per l’egemonia sulla Grecia. Il comandante tebano Epaminonda affrontò un esercito spartano superiore o comunque molto temuto, scegliendo una disposizione non uniforme della propria linea.',
+                course: 'I Tebani concentrarono una formazione particolarmente profonda sull’ala sinistra, dove si trovava il Battaglione Sacro, e mantennero più debole il resto della linea. L’ala tebana colpì il settore spartano più importante con una massa compatta. La morte del comandante spartano Cleombroto e la rottura di quel settore compromisero l’intero schieramento.',
+                outcome: 'La sconfitta incrinò il prestigio militare spartano e pose fine alla sua egemonia terrestre. La tattica della concentrazione asimmetrica è uno degli aspetti più studiati della battaglia.',
+                pattern: 'oblique', phases: [
+                    ['Linea tebana asimmetrica', 'La sinistra tebana è molto più profonda; la destra viene mantenuta arretrata per evitare uno scontro simultaneo.'],
+                    ['Attacco concentrato', 'La massa tebana investe il settore destro spartano, dove si trovano il re e i reparti scelti.'],
+                    ['Rottura dell’ala spartana', 'La crisi del settore spartano trascina la linea alleata e costringe l’esercito a ritirarsi.']]
+            },
+            TREBBIA: {
+                title: 'Trebbia', date: '218 a.C. · Seconda guerra punica', sides: 'Cartaginesi contro Repubblica romana',
+                context: 'Dopo aver attraversato le Alpi, Annibale cercò di attirare i Romani allo scontro in condizioni favorevoli. Il console Sempronio Longo accettò la battaglia presso il fiume Trebbia, in una giornata fredda e con condizioni difficili per le truppe romane.',
+                course: 'La cavalleria e gli elefanti cartaginesi impegnarono i fianchi romani, mentre la fanteria combatteva al centro. Un contingente cartaginese guidato da Magone, nascosto in un’area coperta, colpì i Romani alle spalle o sul fianco durante lo scontro. La pressione combinata provocò il collasso di gran parte dell’esercito romano.',
+                outcome: 'La vittoria cartaginese consolidò la posizione di Annibale nell’Italia settentrionale e mostrò l’efficacia della combinazione tra cavalleria, fanteria e imboscata.',
+                pattern: 'ambush', phases: [
+                    ['I Romani attraversano il fiume', 'Le truppe romane raggiungono il campo dopo aver guadato il fiume in condizioni climatiche sfavorevoli.'],
+                    ['Attacco sui fianchi', 'La cavalleria cartaginese e gli elefanti mettono sotto pressione le ali romane.'],
+                    ['L’imboscata di Magone', 'Il contingente nascosto emerge e colpisce la retroguardia o il fianco romano, completando l’accerchiamento locale.']]
+            },
+            CANNAE: {
+                title: 'Canne', date: '216 a.C. · Seconda guerra punica', sides: 'Cartaginesi contro Repubblica romana',
+                context: 'Dopo una serie di sconfitte romane, i consoli schierarono a Canne un esercito molto numeroso, puntando sulla massa della fanteria. Annibale scelse una formazione flessibile, con il centro avanzato e le ali composte da reparti più solidi e dalla cavalleria.',
+                course: 'Il centro cartaginese arretrò progressivamente sotto la pressione romana, assumendo una forma concava. Le ali cartaginesi resistettero e la cavalleria sconfisse quella romana, prima di tornare sul campo. La fanteria romana, avanzata in profondità, venne attaccata sui fianchi e poi alle spalle: la manovra produsse un accerchiamento quasi completo.',
+                outcome: 'Canne fu una delle più gravi sconfitte della storia romana. Annibale non riuscì tuttavia a costringere Roma alla resa e la guerra proseguì per altri anni.',
+                pattern: 'double', phases: [
+                    ['Centro cartaginese avanzato', 'Il centro più elastico dei Cartaginesi affronta la massa romana; la cavalleria protegge le ali.'],
+                    ['Centro concavo', 'Il centro arretra sotto la pressione romana, mentre le ali cartaginesi resistono e iniziano a chiudere verso l’interno.'],
+                    ['Accerchiamento', 'La fanteria africana converge dai due fianchi sulla massa delle legioni; il centro ibero-gallico le tiene impegnate frontalmente. La cavalleria cartaginese rientra da nord e chiude il varco alle spalle.']]
+            },
+            ZAMA: {
+                title: 'Zama', date: '202 a.C. · Seconda guerra punica', sides: 'Cartaginesi contro Repubblica romana',
+                context: 'Dopo aver trasferito la guerra in Africa, Publio Cornelio Scipione costrinse Cartagine a richiamare Annibale dall’Italia. I due comandanti si affrontarono in una battaglia decisiva per l’esito del conflitto.',
+                course: 'Annibale schierò gli elefanti davanti alla fanteria, seguiti da più linee di fanteria di diversa esperienza. Scipione dispose i manipoli romani in corridoi per lasciare passare gli elefanti e limitarne l’impatto, mentre la cavalleria romana e numida combatteva sui fianchi. Dopo lo scontro della fanteria, la cavalleria vittoriosa di Scipione tornò sul campo e colpì i Cartaginesi alle spalle.',
+                outcome: 'La sconfitta impose a Cartagine condizioni di pace molto dure e pose fine alla Seconda guerra punica. La cavalleria numida alleata di Roma ebbe un ruolo determinante.',
+                pattern: 'elephants', phases: [
+                    ['Avanzata degli elefanti', 'Gli elefanti sono schierati davanti alle tre linee cartaginesi. Sul fronte romano i manipoli sono separati in colonne: gli intervalli tra le colonne formano corridoi longitudinali, evidenziati dalle traiettorie degli elefanti.'],
+                    ['Scontro della fanteria', 'Superato il passaggio degli elefanti, le linee cartaginesi avanzano contro i manipoli romani. La cavalleria dei due eserciti si affronta sulle ali; i reparti di fanteria restano disposti in linee successive.'],
+                    ['Ritorno della cavalleria', 'Dopo aver prevalso sui cavalieri cartaginesi, la cavalleria romana e numida rientra da dietro lo schieramento punico e colpisce la fanteria alle spalle, mentre i manipoli romani la impegnano frontalmente.']]
+            },
+            CYNOSCEPHALAE: {
+                title: 'Cinoscefale', date: '197 a.C. · Seconda guerra macedonica', sides: 'Regno di Macedonia contro Repubblica romana',
+                context: 'Roma e Macedonia si affrontarono in Tessaglia, su un terreno collinare irregolare. Le due armate entrarono in contatto in modo progressivo, senza che l’intero schieramento macedone potesse dispiegarsi in modo uniforme.',
+                course: 'Una parte della falange macedone riuscì a respingere i Romani sul proprio settore, ma l’ala opposta era ancora in fase di schieramento e risultò vulnerabile. Un tribuno romano, secondo la tradizione, distaccò una parte delle truppe vittoriose e la condusse contro il fianco o il retro della falange impegnata. La formazione macedone perse coesione.',
+                outcome: 'La vittoria romana accelerò la fine dell’influenza macedone sulla Grecia. La battaglia evidenziò le difficoltà della falange su terreno irregolare e contro reparti capaci di manovrare autonomamente.',
+                pattern: 'brokenline', phases: [
+                    ['Contatto su terreno ondulato', 'Le due armate si incontrano mentre parte della falange macedone non è ancora completamente schierata.'],
+                    ['Successo locale macedone', 'Una porzione della falange respinge i Romani, ma il resto della linea resta disarticolato.'],
+                    ['Attacco sul fianco', 'Reparti romani si staccano dal settore vincente e colpiscono la falange sul fianco o alle spalle.']]
+            },
+            ADRIANOPLE: {
+                title: 'Adrianopoli', date: '378 d.C. · Tarda antichità', sides: 'Goti contro Romani d’Oriente',
+                context: 'I Goti, insediati entro i confini imperiali dopo aver attraversato il Danubio, entrarono in conflitto con le autorità romane. L’imperatore Valente affrontò l’esercito gotico nei pressi di Adrianopoli senza attendere l’arrivo delle forze occidentali guidate da Graziano.',
+                course: 'I Romani avanzarono sotto il sole estivo e raggiunsero il campo gotico dopo una marcia faticosa. La cavalleria gotica, rientrata sul campo dopo essere stata lontana in cerca di foraggio, colpì i fianchi romani. La fanteria imperiale, compressa e privata dello spazio di manovra, cedette. Valente morì durante la disfatta, anche se le circostanze precise della sua morte restano incerte.',
+                outcome: 'La sconfitta fu gravissima per l’Impero romano d’Oriente e rese evidente la difficoltà di gestire militarmente e politicamente i gruppi gotici all’interno dei confini imperiali.',
+                pattern: 'cavalry', phases: [
+                    ['Avanzata romana', 'L’esercito imperiale marcia verso il campo gotico e si schiera dopo una lunga avanzata.'],
+                    ['Arrivo della cavalleria gotica', 'La cavalleria ritorna sul campo e investe i fianchi romani mentre la fanteria è già impegnata.'],
+                    ['Compressione e collasso', 'La linea romana perde spazio e coesione; la pressione laterale trasforma lo scontro in una rotta.']]
+            },
+            CATALAUNIAN: {
+                title: 'Campi Catalaunici', date: '451 d.C. · Invasione unna della Gallia', sides: 'Unni e alleati contro coalizione romano-visigota',
+                context: 'Attila invase la Gallia e fu affrontato da una coalizione guidata dal generale romano Ezio, con la partecipazione dei Visigoti di Teodorico I e di altri gruppi. La localizzazione esatta del campo di battaglia e molti dettagli dello scontro restano discussi.',
+                course: 'Le forze si contesero una posizione elevata, importante per il controllo del campo. Lo scontro fu estremamente complesso e coinvolse contingenti con alleanze diverse. Teodorico morì durante la battaglia; i Visigoti continuarono a combattere. Le fonti non concordano pienamente sull’esito tattico immediato e sulle perdite.',
+                outcome: 'Attila si ritirò dalla Gallia, ma non fu annientato e tornò a minacciare l’Impero in seguito. È prudente descrivere il risultato come un arresto dell’avanzata unna, più che come una distruzione definitiva del suo potere.',
+                pattern: 'ridge', phases: [
+                    ['Contesa per il rilievo', 'Le forze avversarie cercano di assicurarsi una posizione dominante; la disposizione precisa è incerta.'],
+                    ['Scontro generale', 'I contingenti alleati e unni combattono in settori distinti; la linea non è una formazione uniforme.'],
+                    ['Disimpegno e ritiro', 'Dopo lo scontro, Attila ripiega dalla Gallia. La situazione finale sul campo resta oggetto di discussione.']]
+            },
+            DARA: {
+                title: 'Dara', date: '530 d.C. · Guerre romano-persiane', sides: 'Impero sasanide contro Impero bizantino',
+                context: 'Durante la guerra tra Giustiniano e lo shah sasanide Kavadh I, il comandante bizantino Belisario organizzò la difesa presso Dara, importante fortezza di frontiera. I Bizantini scavarono trincee e fossati per incanalare l’attacco persiano.',
+                course: 'La cavalleria persiana attaccò le posizioni bizantine e cercò di sfruttare la propria mobilità. Le trincee proteggevano i settori centrali e canalizzavano le direttrici d’avanzata. Belisario impiegò riserve e cavalleria per contrattaccare i reparti persiani esposti, respingendo gli assalti e mettendo in crisi la loro linea.',
+                outcome: 'La vittoria bizantina rafforzò temporaneamente il confine orientale e il prestigio di Belisario. Dara rimase un punto strategico nella guerra tra i due imperi.',
+                pattern: 'trenches', phases: [
+                    ['Preparazione delle difese', 'I Bizantini scavano trincee e fossati, lasciando passaggi controllati e proteggendo le ali.'],
+                    ['Attacchi persiani', 'La cavalleria sasanide cerca varchi e punti deboli nella linea difensiva.'],
+                    ['Contrattacco bizantino', 'Le riserve e la cavalleria bizantina colpiscono i reparti persiani impegnati e li respingono.']]
+            },
+            YARMOUK: {
+                title: 'Yarmuk', date: '636 d.C. · Espansione del califfato', sides: 'Califfato dei Rashidun contro Impero bizantino',
+                context: 'Le armate arabe e bizantine si affrontarono nella regione del fiume Yarmuk, in una campagna che avrebbe deciso il controllo della Siria. Le forze bizantine erano numerose ma eterogenee, con contingenti di diversa provenienza e catene di comando complesse.',
+                course: 'Dopo giorni di combattimenti e attacchi locali, la cavalleria araba mantenne una riserva mobile capace di intervenire nei settori minacciati. La pressione bizantina non riuscì a spezzare stabilmente la linea avversaria. Nella fase finale, la mobilità araba e le condizioni del terreno contribuirono alla rottura e alla ritirata bizantina verso il burrone del Wadi al-Ruqqad.',
+                outcome: 'La vittoria araba aprì la strada alla perdita bizantina della Siria. Le dimensioni degli eserciti e alcuni dettagli della battaglia sono controversi nelle fonti.',
+                pattern: 'mobile', phases: [
+                    ['Linee contrapposte', 'I due eserciti si dispongono su un fronte ampio; la cavalleria araba è mantenuta mobile come riserva.'],
+                    ['Attacchi e contrattacchi', 'La riserva araba interviene nei settori minacciati e impedisce uno sfondamento bizantino decisivo.'],
+                    ['Rottura della linea bizantina', 'La pressione e la manovra mobile araba contribuiscono alla ritirata bizantina verso il terreno impervio.']]
+            },
+            POITIERS: {
+                title: 'Poitiers / Tours', date: '732 d.C. · Incursione omayyade in Aquitania e Gallia', sides: 'Omayyadi di al-Andalus contro Franchi e Aquitani',
+                context: 'Una spedizione omayyade risalì da al-Andalus in Aquitania e nella Gallia meridionale. Carlo Martello raccolse forze franche e alleate e intercettò l’esercito avversario tra Poitiers e Tours. Le fonti sono limitate e non permettono di ricostruire con precisione ogni fase dello scontro.',
+                course: 'I Franchi mantennero una formazione prevalentemente appiedata e compatta, probabilmente sfruttando un terreno favorevole alla difesa. Gli attacchi della cavalleria e delle truppe omayyadi non riuscirono a disgregare la linea. La morte del comandante Abd al-Rahman e il ripiegamento dell’esercito omayyade segnarono la fine dello scontro, anche se le dinamiche esatte sono dibattute.',
+                outcome: 'L’incursione omayyade verso nord fu arrestata. La battaglia contribuì alla reputazione politica e militare di Carlo Martello, ma non va interpretata come un singolo evento che da solo determinò la storia europea.',
+                pattern: 'shield', phases: [
+                    ['Schieramento franco', 'I Franchi si dispongono in una formazione compatta e difensiva, probabilmente su terreno scelto.'],
+                    ['Attacchi contro la linea', 'Le forze omayyadi cercano di aprire varchi, ma la formazione franca resiste.'],
+                    ['Ritirata omayyade', 'Dopo la morte di Abd al-Rahman e la perdita di coesione, l’esercito omayyade si ritira.']]
+            },
+            HASTINGS: {
+                title: 'Hastings', date: '14 ottobre 1066 · Conquista normanna dell’Inghilterra', sides: 'Normanni contro Anglosassoni',
+                context: 'Dopo la morte di Edoardo il Confessore, Guglielmo di Normandia rivendicò il trono inglese. A seguito della vittoria di Aroldo II a Stamford Bridge contro l’invasione norvegese, l’esercito inglese marciò rapidamente verso sud per affrontare i Normanni sbarcati nel Sussex.',
+                course: 'Aroldo schierò la fanteria su un crinale, protetta da una fitta linea di scudi. I Normanni attaccarono con arcieri, fanteria e cavalleria, ma gli assalti iniziali furono respinti. Alcuni reparti normanni si ritirarono e furono inseguiti da uomini inglesi che abbandonarono la posizione. La cavalleria normanna contrattaccò; ulteriori finte ritirate contribuirono a disgregare la linea. Aroldo morì durante la fase finale, ma i dettagli della sua morte sono discussi.',
+                outcome: 'La sconfitta inglese aprì a Guglielmo la strada al trono, che conquistò entro la fine del 1066. La battaglia è documentata in modo relativamente ricco, ma anche le fonti più vicine agli eventi presentano divergenze.',
+                pattern: 'hill', phases: [
+                    ['La linea sul crinale', 'Gli Anglosassoni occupano il terreno elevato con una compatta formazione di scudi.'],
+                    ['Assalti normanni', 'Arcieri, fanteria e cavalleria normanna attaccano dal basso senza riuscire inizialmente a spezzare la linea.'],
+                    ['Ritirate simulate e rottura', 'Inseguimenti fuori posizione e nuovi attacchi aprono varchi; la linea inglese cede e Aroldo muore.']]
+            },
+            HATTIN: {
+                title: 'Hattin', date: '4 luglio 1187 · Crociate', sides: 'Ayyubidi contro Regno di Gerusalemme',
+                context: 'Saladino concentrò le proprie forze contro il Regno di Gerusalemme e attirò l’esercito crociato lontano dalle fonti d’acqua e dalle posizioni sicure. Il re Guido di Lusignano marciò verso Tiberiade in condizioni di caldo intenso e con rifornimenti insufficienti.',
+                course: 'Le forze ayyubidi molestarono continuamente la colonna crociata, ostacolandone l’avanzata e l’accesso all’acqua. I crociati raggiunsero l’altopiano di Hattin esausti e assetati. I tentativi di rompere l’accerchiamento fallirono; la fanteria si disgregò e la Vera Croce cadde in mano musulmana. Il contingente templare e altri reparti subirono perdite gravissime.',
+                outcome: 'La vittoria di Saladino distrusse gran parte dell’esercito da campo del Regno di Gerusalemme e rese possibile la riconquista di Gerusalemme nello stesso anno.',
+                pattern: 'encircle', phases: [
+                    ['Marcia verso Tiberiade', 'L’esercito crociato avanza lontano dalle fonti d’acqua, sotto pressione e molestie continue.'],
+                    ['Accerchiamento a Hattin', 'Le forze ayyubidi chiudono le vie di movimento e impediscono ai crociati di raggiungere l’acqua.'],
+                    ['Tentativo di sfondamento', 'I reparti crociati cercano una via d’uscita, ma la formazione collassa e viene sopraffatta.']]
+            },
+            BANNOCKBURN: {
+                title: 'Bannockburn', date: '23–24 giugno 1314 · Guerre d’indipendenza scozzesi', sides: 'Scozzesi di Roberto I contro Inglesi di Edoardo II',
+                context: 'Edoardo II guidò una grande spedizione per liberare il castello di Stirling, assediato dagli Scozzesi. Roberto I Bruce scelse di affrontare l’esercito inglese in un’area ristretta e attraversata da corsi d’acqua e terreni difficili.',
+                course: 'Nel primo giorno si verificarono scontri preliminari e un combattimento di cavalleria. Il giorno seguente gli Scozzesi avanzarono in formazioni di schiltron, blocchi di fanteria con lunghe lance. Il terreno limitò lo spazio di manovra inglese e rese difficile l’impiego efficace della cavalleria. La pressione scozzese, insieme alla congestione dell’esercito inglese, provocò la rotta.',
+                outcome: 'La vittoria consolidò il regno di Roberto I e rafforzò la causa dell’indipendenza scozzese. Il ruolo preciso del terreno e la dinamica di alcuni episodi restano oggetto di discussione storiografica.',
+                pattern: 'spear', phases: [
+                    ['Terreno ristretto', 'Bruce dispone gli schiltron in un’area che limita le possibilità di dispiegamento della cavalleria inglese.'],
+                    ['Avanzata degli schiltron', 'Le formazioni scozzesi avanzano compatte con le lance rivolte verso il nemico.'],
+                    ['Pressione e rotta inglese', 'La cavalleria inglese non riesce a sfruttare lo spazio; la massa dell’esercito si congestiona e cede.']]
+            },
+            CRECY: {
+                title: 'Crécy', date: '26 agosto 1346 · Guerra dei Cent’anni', sides: 'Inglesi contro Francesi e alleati genovesi',
+                context: 'Durante la campagna del 1346, Edoardo III condusse l’esercito inglese attraverso la Francia e accettò lo scontro presso Crécy. I Francesi, guidati da Filippo VI, disponevano di una forza numerosa, comprendente cavalleria nobiliare e balestrieri genovesi.',
+                course: 'Gli Inglesi occuparono una posizione difensiva su terreno favorevole e organizzarono arcieri e uomini d’arme in settori coordinati. L’attacco dei balestrieri genovesi fu ostacolato dalle condizioni del combattimento e dalla pressione degli arcieri inglesi. Le cariche della cavalleria francese si susseguirono senza riuscire a rompere la posizione; reparti francesi disordinati si trovarono esposti al tiro e al contrattacco.',
+                outcome: 'La vittoria inglese aprì la strada all’assedio e alla conquista di Calais nel 1347. Crécy mostrò l’efficacia dell’impiego coordinato degli arcieri e della fanteria in una posizione difensiva.',
+                pattern: 'archers', phases: [
+                    ['Posizione inglese difensiva', 'Gli Inglesi occupano un terreno favorevole e schierano arcieri sui fianchi e uomini d’arme al centro.'],
+                    ['Tiro degli arcieri', 'Le salve inglesi disturbano l’avanzata dei balestrieri e delle cariche francesi.'],
+                    ['Cariche respinte', 'Le cariche francesi arrivano disordinate e vengono fermate dal tiro e dalla linea inglese.']]
+            },
+            AGINCOURT: {
+                title: 'Agincourt', date: '25 ottobre 1415 · Guerra dei Cent’anni', sides: 'Inglesi contro Francesi',
+                context: 'Dopo la campagna di Enrico V in Normandia, l’esercito inglese, ridotto e affaticato, cercò di raggiungere Calais. I Francesi intercettarono la marcia e bloccarono il passaggio presso Azincourt. Il terreno era stretto e, dopo le piogge, fangoso.',
+                course: 'Gli Inglesi schierarono arcieri protetti da paletti appuntiti sui fianchi e uomini d’arme al centro. I Francesi avanzarono in uno spazio ristretto e fangoso, dove la massa dei combattenti perse velocità e coesione. Il tiro degli arcieri e la pressione della fanteria inglese contribuirono a disorganizzare e immobilizzare i reparti francesi, che subirono pesanti perdite.',
+                outcome: 'La vittoria rafforzò la posizione di Enrico V in Francia e contribuì al trattato di Troyes del 1420. Il peso relativo del fango, degli arcieri e della congestione resta discusso, ma la difficoltà di manovra francese è centrale nelle ricostruzioni.',
+                pattern: 'mud', phases: [
+                    ['Schieramento inglese', 'Gli arcieri si dispongono sui fianchi, protetti da paletti; gli uomini d’arme occupano il centro.'],
+                    ['Avanzata francese nel fango', 'La fanteria e la cavalleria francese avanzano in un corridoio ristretto e perdono ordine sotto il tiro.'],
+                    ['Congestione e collasso', 'I reparti francesi si comprimono e non riescono a manovrare; la linea inglese contrattacca.']]
+            }
+        };
+
+        function renderBattleHistory(scenarioId) {
+            const data = BATTLE_HISTORY[scenarioId];
+            if (!data) return;
+            document.getElementById('battle-history-title').textContent = data.title;
+            document.getElementById('battle-history-subtitle').textContent = `${data.date} · ${data.sides}`;
+            const content = document.getElementById('battle-history-content');
+            const sections = [
+                ['Contesto', data.context], ['Svolgimento', data.course], ['Esito e conseguenze', data.outcome]
+            ].map(([title, text]) => `<section class="bg-slate-950/55 border border-slate-800/80 rounded-xl p-3.5"><h4 class="font-bold text-amber-300 uppercase tracking-wider text-[11px] mb-1.5">${title}</h4><p class="text-slate-200">${text}</p></section>`).join('');
+            const phases = data.phases.map((phase, i) => `<section class="bg-slate-950/55 border border-slate-800/80 rounded-xl p-3.5"><h4 class="font-bold text-slate-100 text-xs">Fase ${i+1} · ${phase[0]}</h4><p class="text-sm text-slate-300 mt-2">${phase[1]}</p></section>`).join('');
+            content.innerHTML = `${sections}<section class="space-y-3"><h4 class="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Svolgimento della battaglia</h4>${phases}</section><p class="text-[10px] text-slate-500 border-t border-slate-800 pt-3">Nota: le ricostruzioni testuali sintetizzano gli eventi sulla base delle interpretazioni storiche più diffuse. Quando fonti e studiosi divergono, il testo segnala i limiti della ricostruzione.</p>`;
+        }
+
         class HistoricalScenarios {
             static getList() {
                 return {
-                    CANNAE: {
-                        name: 'Battaglia di Canne (216 a.C.)',
+                    MARATHON: {
+                        name: 'Battaglia di Maratona (490 a.C.)',
                         cols: 16,
                         rows: 12
                     },
@@ -1985,18 +2646,78 @@
                         cols: 14,
                         rows: 12
                     },
+                    LEUCTRA: {
+                        name: 'Battaglia di Leuttra (371 a.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    TREBBIA: {
+                        name: 'Battaglia della Trebbia (218 a.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    CANNAE: {
+                        name: 'Battaglia di Canne (216 a.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    ZAMA: {
+                        name: 'Battaglia di Zama (202 a.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
                     CYNOSCEPHALAE: {
                         name: 'Battaglia di Cinoscefale (197 a.C.)',
                         cols: 16,
                         rows: 12
                     },
-                    MARATHON: {
-                        name: 'Battaglia di Maratona (490 a.C.)',
+                    ADRIANOPLE: {
+                        name: 'Battaglia di Adrianopoli (378 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    CATALAUNIAN: {
+                        name: 'Battaglia dei Campi Catalaunici (451 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    DARA: {
+                        name: 'Battaglia di Dara (530 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    YARMOUK: {
+                        name: 'Battaglia dello Yarmuk (636 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    POITIERS: {
+                        name: 'Battaglia di Poitiers / Tours (732 d.C.)',
                         cols: 16,
                         rows: 12
                     },
                     HASTINGS: {
                         name: 'Battaglia di Hastings (1066 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    HATTIN: {
+                        name: 'Battaglia di Hattin (1187 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    BANNOCKBURN: {
+                        name: 'Battaglia di Bannockburn (1314 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    CRECY: {
+                        name: 'Battaglia di Crécy (1346 d.C.)',
+                        cols: 16,
+                        rows: 12
+                    },
+                    AGINCOURT: {
+                        name: 'Battaglia di Agincourt (1415 d.C.)',
                         cols: 16,
                         rows: 12
                     }
@@ -2041,6 +2762,64 @@
                     }
                     grid.getByOffset(12, 2).terrain = TERRAIN_TYPES.ROUGH;
                     grid.getByOffset(13, 2).terrain = TERRAIN_TYPES.ROUGH;
+                } else if (scenarioId === 'ADRIANOPLE') {
+                    // Adrianopoli, 9 agosto 378: pianura della Tracia e accampamento
+                    // gotico protetto dai carri; il campo è reso in modo astratto.
+                    for (let c = 4; c <= 11; c++) {
+                        grid.getByOffset(c, 4).terrain = (c % 3 === 0) ? TERRAIN_TYPES.ROUGH : TERRAIN_TYPES.UNDULATING;
+                    }
+                    for (let c = 5; c <= 10; c++) {
+                        grid.getByOffset(c, 3).terrain = TERRAIN_TYPES.ROUGH;
+                    }
+                    for (const [c, r] of [[2,5],[3,6],[12,5],[13,6]]) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.UNDULATING;
+                } else if (scenarioId === 'CATALAUNIAN') {
+                    // Campi Catalaunici, 451: terreno aperto con una dorsale
+                    // contesa; localizzazione e morfologia precise restano discusse.
+                    for (let c = 2; c <= 13; c++) {
+                        const ridgeRow = (c >= 6 && c <= 9) ? 5 : 6;
+                        grid.getByOffset(c, ridgeRow).terrain = (c % 3 === 0) ? TERRAIN_TYPES.HILL : TERRAIN_TYPES.UNDULATING;
+                        if (c % 2 === 0) grid.getByOffset(c, ridgeRow - 1).terrain = TERRAIN_TYPES.UNDULATING;
+                    }
+                    for (const [c, r] of [[1,3],[2,4],[13,7],[14,8]]) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.ROUGH;
+                } else if (scenarioId === 'DARA') {
+                    // Dara, giugno 530: pianura davanti alla fortezza, con lievi
+                    // rilievi laterali. Le opere campali di Belisario non hanno
+                    // una classe dedicata e sono solo suggerite da fasce accidentate.
+                    for (let c = 2; c <= 13; c++) {
+                        if (![6,7,8,9].includes(c)) grid.getByOffset(c, 5).terrain = TERRAIN_TYPES.ROUGH;
+                    }
+                    for (let r = 3; r <= 8; r++) {
+                        grid.getByOffset(1, r).terrain = TERRAIN_TYPES.HILL;
+                        grid.getByOffset(14, r).terrain = TERRAIN_TYPES.HILL;
+                    }
+                    for (const [c, r] of [[3,4],[4,6],[11,4],[12,6]]) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.UNDULATING;
+                } else if (scenarioId === 'YARMOUK') {
+                    // Yarmuk, 636: altopiano inciso da wadi e burroni. Le gole
+                    // sono rese come fasce di terreno accidentato e alture ripide,
+                    // evitando di bloccare artificialmente l'intera mappa.
+                    for (let r = 2; r <= 9; r++) {
+                        grid.getByOffset(0, r).terrain = TERRAIN_TYPES.STEEP_HILL;
+                        grid.getByOffset(1, r).terrain = TERRAIN_TYPES.ROUGH;
+                        grid.getByOffset(14, r).terrain = TERRAIN_TYPES.ROUGH;
+                        grid.getByOffset(15, r).terrain = TERRAIN_TYPES.STEEP_HILL;
+                    }
+                    for (let c = 4; c <= 11; c++) {
+                        grid.getByOffset(c, 5).terrain = TERRAIN_TYPES.UNDULATING;
+                        grid.getByOffset(c, 6).terrain = TERRAIN_TYPES.ROUGH;
+                    }
+                } else if (scenarioId === 'POITIERS') {
+                    // Poitiers/Tours, tradizionalmente 732: schieramento franco
+                    // su terreno difendibile; ricostruzione volutamente prudente.
+                    for (let c = 2; c <= 13; c++) {
+                        grid.getByOffset(c, 7).terrain = (c >= 5 && c <= 10) ? TERRAIN_TYPES.HILL : TERRAIN_TYPES.UNDULATING;
+                    }
+                    for (let r = 3; r <= 8; r++) {
+                        grid.getByOffset(0, r).terrain = TERRAIN_TYPES.WOODS;
+                        grid.getByOffset(1, r).terrain = TERRAIN_TYPES.ROUGH;
+                        grid.getByOffset(14, r).terrain = TERRAIN_TYPES.ROUGH;
+                        grid.getByOffset(15, r).terrain = TERRAIN_TYPES.WOODS;
+                    }
+                    for (const [c, r] of [[3,4],[4,5],[11,5],[12,4]]) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.UNDULATING;
                 } else if (scenarioId === 'HASTINGS') {
                     // Senlac Hill (Sud) & Andredesweald
                     for (let c = 2; c <= 13; c++) {
@@ -2055,6 +2834,151 @@
                     }
                     grid.getByOffset(1, 6).terrain = TERRAIN_TYPES.ROUGH;
                     grid.getByOffset(2, 6).terrain = TERRAIN_TYPES.ROUGH;
+                } else if (scenarioId === 'ZAMA') {
+                    // Zama: pianura aperta. L'ubicazione precisa del campo di battaglia
+                    // non è identificata con certezza; non si aggiungono strada o fiume.
+                    for (const hex of grid.hexList) {
+                        hex.terrain = TERRAIN_TYPES.PLAIN;
+                        hex.hasRoad = false;
+                        hex.roadKind = null;
+                        hex.roadSurface = null;
+                    }
+                } else if (scenarioId === 'CRECY') {
+                    // Crécy: posizione inglese su terreno lievemente elevato;
+                    // approccio francese più aperto. Ricostruzione tattica schematica,
+                    // non una carta topografica in scala. Nessuna strada aggiunta.
+                    for (const hex of grid.hexList) {
+                        hex.terrain = TERRAIN_TYPES.PLAIN;
+                        hex.hasRoad = false;
+                        hex.roadKind = null;
+                        hex.roadSurface = null;
+                    }
+                    for (let c = 3; c <= 12; c++) {
+                        const ridge = (c >= 6 && c <= 10) ? 4 : 3;
+                        grid.getByOffset(c, ridge).terrain = TERRAIN_TYPES.HILL;
+                        if (c >= 5 && c <= 11) grid.getByOffset(c, ridge + 1).terrain = TERRAIN_TYPES.UNDULATING;
+                    }
+                    for (let r = 0; r <= 3; r++) {
+                        grid.getByOffset(0, r).terrain = TERRAIN_TYPES.WOODS;
+                        grid.getByOffset(1, r).terrain = TERRAIN_TYPES.WOODS;
+                    }
+                    grid.getByOffset(14, 2).terrain = TERRAIN_TYPES.ROUGH;
+                    grid.getByOffset(14, 3).terrain = TERRAIN_TYPES.ROUGH;
+                } else if (scenarioId === 'AGINCOURT') {
+                    // Agincourt: campo arato e fangoso, stretto fra i boschi di
+                    // Tramecourt e Agincourt. Ricostruzione tattica schematica.
+                    for (const hex of grid.hexList) {
+                        hex.terrain = TERRAIN_TYPES.PLAIN;
+                        hex.hasRoad = false;
+                        hex.roadKind = null;
+                        hex.roadSurface = null;
+                    }
+                    // Boschi laterali che incanalano l'avanzata nel corridoio centrale.
+                    for (let r = 0; r < meta.rows; r++) {
+                        for (const c of [0, 1, 14, 15]) {
+                            grid.getByOffset(c, r).terrain = TERRAIN_TYPES.WOODS;
+                        }
+                    }
+                    // Terreno arato e fangoso nella fascia di contatto.
+                    for (let c = 3; c <= 12; c++) {
+                        for (let r = 4; r <= 8; r++) {
+                            if ((c + r) % 3 !== 0) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.ROUGH;
+                        }
+                    }
+                    for (let c = 4; c <= 11; c += 2) {
+                        grid.getByOffset(c, 3).terrain = TERRAIN_TYPES.UNDULATING;
+                        grid.getByOffset(c, 9).terrain = TERRAIN_TYPES.UNDULATING;
+                    }
+                } else if (scenarioId === 'HATTIN') {
+                    // Hattin, 4 luglio 1187: ricostruzione tattica schematica.
+                    // Terreno arido e ondulato; i due rilievi dei Corni di Hattin
+                    // dominano il settore centrale. Nessun corso d'acqua o strada:
+                    // le sorgenti non sono rappresentate come fiumi permanenti.
+                    for (const hex of grid.hexList) {
+                        hex.terrain = TERRAIN_TYPES.PLAIN;
+                        hex.hasRoad = false;
+                        hex.roadKind = null;
+                        hex.roadSurface = null;
+                    }
+                    // Pendii e sommità dei due Corni.
+                    for (let r = 3; r <= 7; r++) {
+                        grid.getByOffset(6, r).terrain = (r === 4 || r === 6) ? TERRAIN_TYPES.STEEP_HILL : TERRAIN_TYPES.HILL;
+                        grid.getByOffset(9, r).terrain = (r === 4 || r === 6) ? TERRAIN_TYPES.STEEP_HILL : TERRAIN_TYPES.HILL;
+                    }
+                    // Fasce di terreno pietroso e difficile attorno ai rilievi.
+                    for (let c = 3; c <= 12; c++) {
+                        for (let r = 3; r <= 8; r++) {
+                            if ((c * 2 + r) % 4 === 0 && grid.getByOffset(c, r).terrain === TERRAIN_TYPES.PLAIN) {
+                                grid.getByOffset(c, r).terrain = TERRAIN_TYPES.ROUGH;
+                            }
+                        }
+                    }
+                    // Terreno ondulato e arido nell'area di contatto.
+                    for (const [c, r] of [[4,5],[5,7],[7,8],[8,3],[10,8],[11,5],[12,6]]) {
+                        grid.getByOffset(c, r).terrain = TERRAIN_TYPES.UNDULATING;
+                    }
+                } else if (scenarioId === 'LEUCTRA') {
+                    // Leuttra, 371 a.C.: ricostruzione tattica schematica.
+                    // Campo prevalentemente aperto in Beozia; lievi ondulazioni,
+                    // senza attribuire al terreno ostacoli o corsi d'acqua incerti.
+                    for (const hex of grid.hexList) {
+                        hex.terrain = TERRAIN_TYPES.PLAIN;
+                        hex.hasRoad = false;
+                        hex.roadKind = null;
+                        hex.roadSurface = null;
+                    }
+                    for (const [c, r] of [[2,3],[3,4],[4,3],[11,4],[12,3],[13,4],[2,7],[3,8],[12,7],[13,8]]) {
+                        grid.getByOffset(c, r).terrain = TERRAIN_TYPES.UNDULATING;
+                    }
+                    // Il settore centrale resta aperto per consentire il contatto delle falangi.
+                } else if (scenarioId === 'BANNOCKBURN') {
+                    // Bannockburn, 24 giugno 1314: ricostruzione schematica della
+                    // fase principale. La localizzazione precisa dello scontro e
+                    // la topografia delle posizioni sono oggetto di dibattito.
+                    for (const hex of grid.hexList) {
+                        hex.terrain = TERRAIN_TYPES.PLAIN;
+                        hex.hasRoad = false;
+                        hex.roadKind = null;
+                        hex.roadSurface = null;
+                    }
+                    // Terreno più elevato e area boscosa del New Park sul lato scozzese.
+                    for (let c = 3; c <= 12; c++) {
+                        grid.getByOffset(c, 2).terrain = TERRAIN_TYPES.HILL;
+                        if (c >= 4 && c <= 11) grid.getByOffset(c, 3).terrain = TERRAIN_TYPES.UNDULATING;
+                    }
+                    for (let r = 0; r <= 5; r++) {
+                        grid.getByOffset(0, r).terrain = TERRAIN_TYPES.WOODS;
+                        grid.getByOffset(1, r).terrain = TERRAIN_TYPES.WOODS;
+                    }
+                    // Carse: suolo basso, umido e difficile per la cavalleria inglese.
+                    for (let c = 3; c <= 13; c++) {
+                        for (let r = 7; r <= 10; r++) {
+                            if ((c + r) % 3 !== 0) grid.getByOffset(c, r).terrain = TERRAIN_TYPES.ROUGH;
+                        }
+                    }
+                    // Bannock Burn rappresentato come corso d'acqua nella fascia bassa;
+                    // la sua posizione è simbolica e non pretende di ricostruire il tracciato.
+                    for (let c = 4; c <= 12; c++) {
+                        if (c % 2 === 0) grid.getByOffset(c, 10).terrain = TERRAIN_TYPES.RIVER;
+                    }
+                } else if (scenarioId === 'TREBBIA') {
+                    // Trebbia (218 a.C.): il fiume separa gli eserciti prima
+                    // dell'attraversamento romano. Le rive sono rese difficili;
+                    // un corso d'acqua minore con copertura vegetale simboleggia
+                    // il nascondiglio dell'imboscata di Magone dietro la linea romana.
+                    for (let c = 0; c < meta.cols; c++) {
+                        grid.getByOffset(c, 5).terrain = TERRAIN_TYPES.RIVER;
+                        if (c % 3 !== 1) grid.getByOffset(c, 6).terrain = TERRAIN_TYPES.RIVER;
+                    }
+                    for (let c = 3; c <= 12; c++) {
+                        grid.getByOffset(c, 4).terrain = TERRAIN_TYPES.ROUGH;
+                        grid.getByOffset(c, 7).terrain = TERRAIN_TYPES.ROUGH;
+                    }
+                    // Alveo secondario incassato e coperto, a sud della linea romana.
+                    for (let c = 10; c <= 13; c++) {
+                        grid.getByOffset(c, 10).terrain = TERRAIN_TYPES.WOODS;
+                        grid.getByOffset(c, 11).terrain = TERRAIN_TYPES.ROUGH;
+                    }
                 }
 
                 return grid;
@@ -2062,6 +2986,157 @@
 
             static getRosters(scenarioId) {
                 switch (scenarioId) {
+                    case 'ADRIANOPLE':
+                        return {
+                            // Nord: Goti. Fanteria e contingenti di cavalleria;
+                            // la cavalleria di ritorno dal foraggiamento è decisiva.
+                            north: [
+                                { type: 'BD', col: 6, row: 2 }, { type: 'BD', col: 7, row: 2, isGeneral: true },
+                                { type: 'BD', col: 8, row: 2 }, { type: 'BD', col: 9, row: 2 },
+                                { type: 'KN', col: 5, row: 3 }, { type: 'KN', col: 10, row: 3 },
+                                { type: 'KN', col: 4, row: 2 }, { type: 'KN', col: 11, row: 2 },
+                                { type: 'LH', col: 3, row: 3 }, { type: 'LH', col: 12, row: 3 },
+                                { type: 'PS', col: 5, row: 2 }, { type: 'PS', col: 10, row: 2 }
+                            ],
+                            // Sud: Romani tardoimperiali di Valente.
+                            south: [
+                                { type: 'BD', col: 5, row: 9 }, { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true }, { type: 'BD', col: 8, row: 9 },
+                                { type: 'BD', col: 9, row: 9 }, { type: 'BD', col: 10, row: 9 },
+                                { type: 'BW', col: 4, row: 8 }, { type: 'BW', col: 11, row: 8 },
+                                { type: 'KN', col: 3, row: 9 }, { type: 'LH', col: 12, row: 9 },
+                                { type: 'PS', col: 5, row: 8 }, { type: 'PS', col: 10, row: 8 }
+                            ]
+                        };
+                    case 'CATALAUNIAN':
+                        return {
+                            // Nord: Unni e alleati, con prevalenza di cavalleria
+                            // mobile e arcieri a cavallo (astratti come BW/LH).
+                            north: [
+                                { type: 'LH', col: 4, row: 2 }, { type: 'LH', col: 5, row: 2 },
+                                { type: 'LH', col: 6, row: 2 }, { type: 'LH', col: 7, row: 2, isGeneral: true },
+                                { type: 'LH', col: 8, row: 2 }, { type: 'LH', col: 9, row: 2 },
+                                { type: 'BW', col: 3, row: 3 }, { type: 'BW', col: 5, row: 3 },
+                                { type: 'BW', col: 9, row: 3 }, { type: 'BW', col: 11, row: 3 },
+                                { type: 'KN', col: 2, row: 2 }, { type: 'PS', col: 12, row: 3 }
+                            ],
+                            // Sud: coalizione romano-visigota. Fanteria, cavalleria
+                            // visigota e tiratori; la composizione è semplificata.
+                            south: [
+                                { type: 'BD', col: 5, row: 9 }, { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true }, { type: 'BD', col: 8, row: 9 },
+                                { type: 'KN', col: 4, row: 8 }, { type: 'KN', col: 5, row: 8 },
+                                { type: 'KN', col: 9, row: 8 }, { type: 'KN', col: 10, row: 8 },
+                                { type: 'BW', col: 3, row: 9 }, { type: 'BW', col: 11, row: 9 },
+                                { type: 'PS', col: 4, row: 10 }, { type: 'LH', col: 11, row: 10 }
+                            ]
+                        };
+                    case 'DARA':
+                        return {
+                            // Nord: Sasanidi, con cavalleria corazzata, arcieri
+                            // e fanteria di supporto.
+                            north: [
+                                { type: 'KN', col: 5, row: 2 }, { type: 'KN', col: 6, row: 2 },
+                                { type: 'KN', col: 7, row: 2, isGeneral: true }, { type: 'KN', col: 8, row: 2 },
+                                { type: 'LH', col: 4, row: 3 }, { type: 'LH', col: 9, row: 3 },
+                                { type: 'BW', col: 3, row: 2 }, { type: 'BW', col: 10, row: 2 },
+                                { type: 'BD', col: 5, row: 3 }, { type: 'BD', col: 8, row: 3 },
+                                { type: 'PS', col: 4, row: 2 }, { type: 'LH', col: 11, row: 3 }
+                            ],
+                            // Sud: Bizantini di Belisario, schierati dietro opere
+                            // campali rappresentate solo in forma cartografica.
+                            south: [
+                                { type: 'BD', col: 5, row: 9 }, { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true }, { type: 'BD', col: 8, row: 9 },
+                                { type: 'KN', col: 4, row: 8 }, { type: 'KN', col: 9, row: 8 },
+                                { type: 'LH', col: 3, row: 9 }, { type: 'LH', col: 10, row: 9 },
+                                { type: 'BW', col: 5, row: 8 }, { type: 'BW', col: 8, row: 8 },
+                                { type: 'PS', col: 6, row: 10 }, { type: 'PS', col: 9, row: 10 }
+                            ]
+                        };
+                    case 'YARMOUK':
+                        return {
+                            // Nord: esercito del Rashidun, cavalleria mobile e
+                            // fanteria; l'ordine tattico preciso è semplificato.
+                            north: [
+                                { type: 'BD', col: 6, row: 2 }, { type: 'BD', col: 7, row: 2, isGeneral: true },
+                                { type: 'BD', col: 8, row: 2 }, { type: 'KN', col: 5, row: 2 },
+                                { type: 'KN', col: 9, row: 2 }, { type: 'LH', col: 3, row: 3 },
+                                { type: 'LH', col: 4, row: 2 }, { type: 'LH', col: 10, row: 2 },
+                                { type: 'BW', col: 5, row: 3 }, { type: 'BW', col: 9, row: 3 },
+                                { type: 'PS', col: 6, row: 3 }, { type: 'LH', col: 11, row: 3 }
+                            ],
+                            // Sud: Bizantini, formazione composita con fanteria,
+                            // cavalleria e arcieri.
+                            south: [
+                                { type: 'BD', col: 5, row: 9 }, { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true }, { type: 'BD', col: 8, row: 9 },
+                                { type: 'KN', col: 4, row: 8 }, { type: 'KN', col: 9, row: 8 },
+                                { type: 'KN', col: 10, row: 9 }, { type: 'BW', col: 4, row: 9 },
+                                { type: 'BW', col: 10, row: 8 }, { type: 'LH', col: 3, row: 9 },
+                                { type: 'LH', col: 11, row: 9 }, { type: 'PS', col: 6, row: 10 }
+                            ]
+                        };
+                    case 'POITIERS':
+                        return {
+                            // Nord: Omayyadi di al-Andalus. La mobilità della
+                            // cavalleria è rappresentata senza assumere dettagli incerti.
+                            north: [
+                                { type: 'KN', col: 5, row: 2 }, { type: 'KN', col: 6, row: 2 },
+                                { type: 'KN', col: 7, row: 2, isGeneral: true }, { type: 'KN', col: 8, row: 2 },
+                                { type: 'LH', col: 4, row: 3 }, { type: 'LH', col: 5, row: 3 },
+                                { type: 'LH', col: 9, row: 3 }, { type: 'LH', col: 10, row: 3 },
+                                { type: 'BW', col: 3, row: 2 }, { type: 'BW', col: 11, row: 2 },
+                                { type: 'BD', col: 6, row: 3 }, { type: 'PS', col: 9, row: 2 }
+                            ],
+                            // Sud: Franchi di Carlo Martello, prevalentemente
+                            // appiedati; la formazione compatta è una ricostruzione prudente.
+                            south: [
+                                { type: 'BD', col: 4, row: 9 }, { type: 'BD', col: 5, row: 9 },
+                                { type: 'BD', col: 6, row: 9 }, { type: 'BD', col: 7, row: 9, isGeneral: true },
+                                { type: 'BD', col: 8, row: 9 }, { type: 'BD', col: 9, row: 9 },
+                                { type: 'BD', col: 10, row: 9 }, { type: 'KN', col: 3, row: 8 },
+                                { type: 'KN', col: 11, row: 8 }, { type: 'PS', col: 4, row: 10 },
+                                { type: 'PS', col: 10, row: 10 }, { type: 'BW', col: 7, row: 10 }
+                            ]
+                        };
+                    case 'TREBBIA':
+                        return {
+                            // Nord: Annibale. Fanteria africana, iberica e gallica
+                            // al centro; schermagliatori ed elefanti/cavalleria sulle ali.
+                            // Due reparti sono distaccati nell'imboscata di Magone,
+                            // nascosti nel terreno coperto dietro la linea romana.
+                            north: [
+                                { type: 'PS', col: 5, row: 3 },
+                                { type: 'PS', col: 10, row: 3 },
+                                { type: 'BD', col: 6, row: 2 },
+                                { type: 'BD', col: 7, row: 2, isGeneral: true },
+                                { type: 'BD', col: 8, row: 2 },
+                                { type: 'PK', col: 6, row: 3 },
+                                { type: 'PK', col: 8, row: 3 },
+                                { type: 'EL', col: 3, row: 2 },
+                                { type: 'LH', col: 11, row: 2 },
+                                { type: 'KN', col: 12, row: 3 },
+                                { type: 'PS', col: 11, row: 10 },
+                                { type: 'LH', col: 12, row: 10 }
+                            ],
+                            // Sud: Sempronio Longo. Legioni al centro, veliti
+                            // davanti e cavalleria alle ali; il Trebbia è alle spalle.
+                            south: [
+                                { type: 'PS', col: 5, row: 8 },
+                                { type: 'PS', col: 10, row: 8 },
+                                { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true },
+                                { type: 'BD', col: 8, row: 9 },
+                                { type: 'BD', col: 6, row: 10 },
+                                { type: 'BD', col: 7, row: 10 },
+                                { type: 'BD', col: 8, row: 10 },
+                                { type: 'BD', col: 9, row: 9 },
+                                { type: 'KN', col: 3, row: 9 },
+                                { type: 'KN', col: 12, row: 9 },
+                                { type: 'LH', col: 4, row: 8 }
+                            ]
+                        };
                     case 'CANNAE':
                         return {
                             north: [
@@ -2176,6 +3251,220 @@
                                 { type: 'PS', col: 9, row: 9 }
                             ]
                         };
+                    case 'ZAMA':
+                        return {
+                            // Nord: Annibale. Elefanti in avanguardia, mercenari,
+                            // contingenti africani e veterani; cavalleria sulle ali.
+                            north: [
+                                { type: 'EL', col: 6, row: 3 },
+                                { type: 'EL', col: 9, row: 3 },
+                                { type: 'PS', col: 5, row: 4 },
+                                { type: 'PS', col: 10, row: 4 },
+                                { type: 'BD', col: 6, row: 5 },
+                                { type: 'BD', col: 7, row: 5 },
+                                { type: 'BD', col: 8, row: 5 },
+                                { type: 'PK', col: 7, row: 6 },
+                                { type: 'PK', col: 8, row: 6 },
+                                { type: 'BD', col: 7, row: 7, isGeneral: true },
+                                { type: 'LH', col: 13, row: 5 },
+                                { type: 'KN', col: 2, row: 5 }
+                            ],
+                            // Sud: Scipione. Fanteria legionaria su tre linee,
+                            // veliti davanti e cavalleria romana/numidica sulle ali.
+                            south: [
+                                { type: 'PS', col: 6, row: 8 },
+                                { type: 'PS', col: 9, row: 8 },
+                                { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true },
+                                { type: 'BD', col: 8, row: 9 },
+                                { type: 'BD', col: 9, row: 9 },
+                                { type: 'BD', col: 7, row: 10 },
+                                { type: 'BD', col: 8, row: 10 },
+                                { type: 'KN', col: 2, row: 9 },
+                                { type: 'KN', col: 13, row: 9 },
+                                { type: 'LH', col: 3, row: 8 },
+                                { type: 'LH', col: 13, row: 8 }
+                            ]
+                        };
+                    case 'CRECY':
+                        return {
+                            // Nord: Edoardo III. Uomini d'arme appiedati al centro,
+                            // arcieri gallesi/inglesi sui fianchi e schermagliatori.
+                            north: [
+                                { type: 'BW', col: 3, row: 3 },
+                                { type: 'BW', col: 5, row: 2 },
+                                { type: 'BW', col: 6, row: 2 },
+                                { type: 'BW', col: 9, row: 2 },
+                                { type: 'BW', col: 10, row: 2 },
+                                { type: 'BD', col: 6, row: 3 },
+                                { type: 'BD', col: 7, row: 3, isGeneral: true },
+                                { type: 'BD', col: 8, row: 3 },
+                                { type: 'BD', col: 7, row: 4 },
+                                { type: 'PS', col: 4, row: 3 },
+                                { type: 'PS', col: 11, row: 3 },
+                                { type: 'LH', col: 12, row: 3 }
+                            ],
+                            // Sud: Filippo VI. Balestrieri genovesi in avanti,
+                            // seguiti da cavalleria feudale e contingenti appiedati.
+                            south: [
+                                { type: 'BW', col: 6, row: 8 },
+                                { type: 'BW', col: 7, row: 8 },
+                                { type: 'BW', col: 8, row: 8 },
+                                { type: 'BW', col: 9, row: 8 },
+                                { type: 'KN', col: 5, row: 9 },
+                                { type: 'KN', col: 6, row: 9 },
+                                { type: 'KN', col: 7, row: 9, isGeneral: true },
+                                { type: 'KN', col: 8, row: 9 },
+                                { type: 'KN', col: 9, row: 9 },
+                                { type: 'BD', col: 4, row: 10 },
+                                { type: 'BD', col: 10, row: 10 },
+                                { type: 'PS', col: 11, row: 9 }
+                            ]
+                        };
+                    case 'AGINCOURT':
+                        return {
+                            // Nord: esercito francese. Avanguardia compatta di uomini
+                            // d'arme appiedati; cavalleria e tiratori ai margini/retrovia.
+                            north: [
+                                { type: 'BD', col: 6, row: 2 },
+                                { type: 'BD', col: 7, row: 2, isGeneral: true },
+                                { type: 'BD', col: 8, row: 2 },
+                                { type: 'BD', col: 9, row: 2 },
+                                { type: 'BD', col: 5, row: 3 },
+                                { type: 'BD', col: 6, row: 3 },
+                                { type: 'BD', col: 7, row: 3 },
+                                { type: 'BD', col: 8, row: 3 },
+                                { type: 'KN', col: 4, row: 2 },
+                                { type: 'KN', col: 11, row: 2 },
+                                { type: 'BW', col: 4, row: 3 },
+                                { type: 'PS', col: 11, row: 3 }
+                            ],
+                            // Sud: Enrico V. Gli arcieri costituiscono la maggioranza,
+                            // con uomini d'arme appiedati al centro e sui fianchi.
+                            south: [
+                                { type: 'BW', col: 3, row: 8 },
+                                { type: 'BW', col: 4, row: 8 },
+                                { type: 'BW', col: 5, row: 8 },
+                                { type: 'BW', col: 6, row: 8 },
+                                { type: 'BW', col: 8, row: 8 },
+                                { type: 'BW', col: 9, row: 8 },
+                                { type: 'BW', col: 10, row: 8 },
+                                { type: 'BW', col: 11, row: 8 },
+                                { type: 'BW', col: 12, row: 8 },
+                                { type: 'BD', col: 7, row: 9, isGeneral: true },
+                                { type: 'BD', col: 8, row: 9 },
+                                { type: 'PS', col: 7, row: 10 }
+                            ]
+                        };
+                    case 'LEUCTRA':
+                        return {
+                            // Nord: Spartani e alleati. Gli Spartiati occupano
+                            // l'ala destra (ovest), tradizionale posizione d'onore;
+                            // la cavalleria spartana è numericamente e qualitativamente debole.
+                            north: [
+                                { type: 'BD', col: 3, row: 1, isGeneral: true },
+                                { type: 'BD', col: 4, row: 1 },
+                                { type: 'BD', col: 5, row: 1 },
+                                { type: 'BD', col: 3, row: 2 },
+                                { type: 'BD', col: 4, row: 2 },
+                                { type: 'BD', col: 5, row: 2 },
+                                { type: 'BD', col: 6, row: 2 },
+                                { type: 'BD', col: 9, row: 1 },
+                                { type: 'BD', col: 10, row: 1 },
+                                { type: 'KN', col: 6, row: 1 },
+                                { type: 'KN', col: 8, row: 1 },
+                                { type: 'PS', col: 11, row: 2 }
+                            ],
+                            // Sud: Epaminonda concentra la massa tebana sull'ala
+                            // sinistra (ovest), con cavalleria davanti. La Banda Sacra
+                            // è resa con BD: il motore non prevede una classe d'élite distinta.
+                            south: [
+                                { type: 'KN', col: 3, row: 8 },
+                                { type: 'KN', col: 4, row: 8 },
+                                { type: 'BD', col: 3, row: 9, isGeneral: true },
+                                { type: 'BD', col: 4, row: 9 },
+                                { type: 'BD', col: 5, row: 9 },
+                                { type: 'BD', col: 3, row: 10 },
+                                { type: 'BD', col: 4, row: 10 },
+                                { type: 'BD', col: 5, row: 10 },
+                                { type: 'BD', col: 6, row: 10 },
+                                { type: 'BD', col: 8, row: 10 },
+                                { type: 'PS', col: 10, row: 9 },
+                                { type: 'PS', col: 11, row: 10 }
+                            ]
+                        };
+                    case 'HATTIN':
+                        return {
+                            // Nord: esercito ayyubide di Saladino, prevalentemente
+                            // cavalleria mobile e arcieri a cavallo rappresentati
+                            // convenzionalmente da LH; i reparti d'élite sono KN.
+                            north: [
+                                { type: 'KN', col: 5, row: 1, isGeneral: true },
+                                { type: 'KN', col: 7, row: 1 },
+                                { type: 'KN', col: 9, row: 1 },
+                                { type: 'LH', col: 3, row: 2 },
+                                { type: 'LH', col: 4, row: 3 },
+                                { type: 'LH', col: 6, row: 2 },
+                                { type: 'LH', col: 8, row: 2 },
+                                { type: 'LH', col: 10, row: 3 },
+                                { type: 'LH', col: 12, row: 2 },
+                                { type: 'BW', col: 5, row: 3 },
+                                { type: 'BW', col: 9, row: 3 },
+                                { type: 'PS', col: 7, row: 2 }
+                            ],
+                            // Sud: esercito crociato di Guido di Lusignano,
+                            // cavalleria pesante, uomini d'arme e contingenti
+                            // di arcieri e Turcopoli (LH).
+                            south: [
+                                { type: 'KN', col: 5, row: 9, isGeneral: true },
+                                { type: 'KN', col: 6, row: 9 },
+                                { type: 'KN', col: 7, row: 9 },
+                                { type: 'KN', col: 8, row: 9 },
+                                { type: 'BD', col: 6, row: 10 },
+                                { type: 'BD', col: 7, row: 10 },
+                                { type: 'BD', col: 8, row: 10 },
+                                { type: 'BW', col: 4, row: 9 },
+                                { type: 'BW', col: 10, row: 9 },
+                                { type: 'LH', col: 4, row: 10 },
+                                { type: 'LH', col: 10, row: 10 },
+                                { type: 'PS', col: 7, row: 8 }
+                            ]
+                        };
+                    case 'BANNOCKBURN':
+                        return {
+                            // Nord: scozzesi di Robert Bruce, schiltrons di picchieri
+                            // sostenuti da contingenti minori di cavalleria e arcieri.
+                            north: [
+                                { type: 'PK', col: 5, row: 2 },
+                                { type: 'PK', col: 6, row: 2 },
+                                { type: 'PK', col: 7, row: 2, isGeneral: true },
+                                { type: 'PK', col: 8, row: 2 },
+                                { type: 'PK', col: 9, row: 2 },
+                                { type: 'PK', col: 6, row: 3 },
+                                { type: 'PK', col: 8, row: 3 },
+                                { type: 'BD', col: 4, row: 3 },
+                                { type: 'BD', col: 10, row: 3 },
+                                { type: 'KN', col: 11, row: 3 },
+                                { type: 'BW', col: 4, row: 2 },
+                                { type: 'LH', col: 11, row: 2 }
+                            ],
+                            // Sud: esercito di Edoardo II, con forte componente
+                            // di cavalleria pesante, uomini d'arme e arcieri gallesi.
+                            south: [
+                                { type: 'KN', col: 5, row: 8 },
+                                { type: 'KN', col: 6, row: 8 },
+                                { type: 'KN', col: 7, row: 8, isGeneral: true },
+                                { type: 'KN', col: 8, row: 8 },
+                                { type: 'BD', col: 6, row: 9 },
+                                { type: 'BD', col: 7, row: 9 },
+                                { type: 'BD', col: 8, row: 9 },
+                                { type: 'BW', col: 4, row: 8 },
+                                { type: 'BW', col: 5, row: 9 },
+                                { type: 'BW', col: 9, row: 9 },
+                                { type: 'BW', col: 10, row: 8 },
+                                { type: 'PS', col: 9, row: 8 }
+                            ]
+                        };
                     case 'HASTINGS':
                         return {
                             north: [
@@ -2236,49 +3525,92 @@
                 this.deployArmies();
             }
 
+            getDbaDeploymentHex(faction, type, preferredCol, preferredRow) {
+                // Conversione geometrica per la plancia esagonale: la larghezza della basetta
+                // grafica (1,08 raggi esagonali) è assunta come 1 BW.
+                const bwInHexRadius = 1.08;
+                const minFlankBW = (type === 'LH' || type === 'PS') ? 2 : 4;
+                const minFlank = minFlankBW * bwInHexRadius;
+                const minCentre = 3 * bwInHexRadius;
+                const candidates = [];
+                const centreYValues = this.grid.hexList.map(h => Math.sqrt(3) * (h.row + ((h.col & 1) ? 0.5 : 0)));
+                const centreLineY = (Math.min(...centreYValues) + Math.max(...centreYValues)) / 2;
+                const rightEdge = 1.5 * (this.grid.cols - 1) + 2;
+
+                for (const hex of this.grid.hexList) {
+                    if (this.getUnitAt(hex)) continue;
+                    if (hex.terrain.id === 'RIVER' && !hex.hasRoad) continue;
+
+                    const x = 1 + 1.5 * hex.col;
+                    const y = Math.sqrt(3) * (hex.row + ((hex.col & 1) ? 0.5 : 0));
+                    const leftClearance = x - 1;
+                    const rightClearance = rightEdge - (x + 1);
+                    if (leftClearance + 1e-6 < minFlank || rightClearance + 1e-6 < minFlank) continue;
+
+                    const centreDistance = Math.abs(y - centreLineY);
+                    if (centreDistance + 1e-6 < minCentre) continue;
+                    if (faction === 'NORTH' && y >= centreLineY) continue;
+                    if (faction === 'SOUTH' && y <= centreLineY) continue;
+
+                    const preferred = this.grid.getByOffset(
+                        Math.max(0, Math.min(this.grid.cols - 1, preferredCol)),
+                        Math.max(0, Math.min(this.grid.rows - 1, preferredRow))
+                    );
+                    const formationDistance = preferred ? this.grid.distance(hex, preferred) : 0;
+                    const edgePenalty = Math.abs(leftClearance - rightClearance) * 0.015;
+                    candidates.push({ hex, score: formationDistance + edgePenalty });
+                }
+
+                candidates.sort((a, b) => a.score - b.score);
+                return candidates.length ? candidates[0].hex : null;
+            }
+
+            deployRoster(roster, faction) {
+                const midCol = Math.floor(this.grid.cols / 2);
+                let idCounter = 1;
+                for (const item of roster) {
+                    const preferredCol = midCol + (item.colOffset || 0);
+                    const preferredRow = faction === 'NORTH'
+                        ? (item.rowOffset || 0)
+                        : this.grid.rows - 1 - (item.rowOffset || 0);
+                    const hex = this.getDbaDeploymentHex(faction, item.type, preferredCol, preferredRow);
+                    if (!hex) continue;
+                    this.units.push({
+                        id: `${faction === 'NORTH' ? 'N' : 'S'}-${idCounter++}`,
+                        faction,
+                        type: item.type,
+                        isGeneral: !!item.isGeneral,
+                        q: hex.q,
+                        r: hex.r,
+                        facing: faction === 'NORTH' ? 3 : 0,
+                        activationsThisTurn: 0,
+                        foughtThisTurn: false
+                    });
+                }
+                return idCounter - 1;
+            }
+
             deployArmies() {
                 this.units = [];
                 this.losses = { NORTH: 0, SOUTH: 0 };
                 this.winner = null;
                 this.combatLog = [];
-                const midCol = Math.floor(this.grid.cols / 2);
 
-                // Se è selezionato uno Scenario Storico Autentico, usiamo le formazioni reali della battaglia
+                // Gli scenari storici conservano le coordinate documentate della battaglia.
+                // Il posizionamento DBA standard si applica alle partite con roster selezionabili.
                 if (this.historicalScenarioId && this.era === 'HISTORICAL') {
                     const rosters = HistoricalScenarios.getRosters(this.historicalScenarioId);
                     let idCounter = 1;
-
                     for (const item of rosters.north) {
                         const hex = this.grid.getByOffset(item.col, item.row);
                         if (hex && !this.getUnitAt(hex)) {
-                            this.units.push({
-                                id: `N-${idCounter++}`,
-                                faction: 'NORTH',
-                                type: item.type,
-                                isGeneral: item.isGeneral,
-                                q: hex.q,
-                                r: hex.r,
-                                facing: 3,
-                                activationsThisTurn: 0,
-                                foughtThisTurn: false
-                            });
+                            this.units.push({ id: `N-${idCounter++}`, faction: 'NORTH', type: item.type, isGeneral: item.isGeneral, q: hex.q, r: hex.r, facing: 3, activationsThisTurn: 0, foughtThisTurn: false });
                         }
                     }
-
                     for (const item of rosters.south) {
                         const hex = this.grid.getByOffset(item.col, item.row);
                         if (hex && !this.getUnitAt(hex)) {
-                            this.units.push({
-                                id: `S-${idCounter++}`,
-                                faction: 'SOUTH',
-                                type: item.type,
-                                isGeneral: item.isGeneral,
-                                q: hex.q,
-                                r: hex.r,
-                                facing: 0,
-                                activationsThisTurn: 0,
-                                foughtThisTurn: false
-                            });
+                            this.units.push({ id: `S-${idCounter++}`, faction: 'SOUTH', type: item.type, isGeneral: item.isGeneral, q: hex.q, r: hex.r, facing: 0, activationsThisTurn: 0, foughtThisTurn: false });
                         }
                     }
                     return;
@@ -2287,49 +3619,11 @@
                 const eraLists = ARMY_LISTS[this.era] || ARMY_LISTS.HISTORICAL;
                 const defaultNorth = this.era === 'FANTASY' ? 'LIGHT_REALM' : 'ROMAN';
                 const defaultSouth = this.era === 'FANTASY' ? 'ABYSS_HORDE' : 'HELLENISTIC';
-
                 const northRoster = (eraLists[this.northArmyId] || eraLists[defaultNorth]).roster;
                 const southRoster = (eraLists[this.southArmyId] || eraLists[defaultSouth]).roster;
 
-                let idCounter = 1;
-
-                for (const item of northRoster) {
-                    const col = Math.max(0, Math.min(this.grid.cols - 1, midCol + item.colOffset));
-                    const row = item.rowOffset;
-                    const hex = this.grid.getByOffset(col, row);
-                    if (hex && !this.getUnitAt(hex)) {
-                        this.units.push({
-                            id: `N-${idCounter++}`,
-                            faction: 'NORTH',
-                            type: item.type,
-                            isGeneral: item.isGeneral,
-                            q: hex.q,
-                            r: hex.r,
-                            facing: 3,
-                            activationsThisTurn: 0,
-                            foughtThisTurn: false
-                        });
-                    }
-                }
-
-                for (const item of southRoster) {
-                    const col = Math.max(0, Math.min(this.grid.cols - 1, midCol + item.colOffset));
-                    const row = this.grid.rows - 1 - item.rowOffset;
-                    const hex = this.grid.getByOffset(col, row);
-                    if (hex && !this.getUnitAt(hex)) {
-                        this.units.push({
-                            id: `S-${idCounter++}`,
-                            faction: 'SOUTH',
-                            type: item.type,
-                            isGeneral: item.isGeneral,
-                            q: hex.q,
-                            r: hex.r,
-                            facing: 0,
-                            activationsThisTurn: 0,
-                            foughtThisTurn: false
-                        });
-                    }
-                }
+                this.deployRoster(northRoster, 'NORTH');
+                this.deployRoster(southRoster, 'SOUTH');
             }
 
             getGeneral(faction) {
@@ -3111,13 +4405,13 @@
 
             resizeAndFit(grid, containerWidth, containerHeight) {
                 const pad = 28;
-                const availW = Math.max(280, containerWidth - pad * 2);
-                const availH = Math.max(240, containerHeight - pad * 2);
+                const availW = Math.max(1, containerWidth - pad * 2);
+                const availH = Math.max(1, containerHeight - pad * 2);
 
                 const widthUnits = 1.5 * (grid.cols - 1) + 2;
                 const heightUnits = Math.sqrt(3) * (grid.rows + 0.5);
 
-                this.hexRadius = Math.max(16, Math.min(44, Math.min(availW / widthUnits, availH / heightUnits)));
+                this.hexRadius = Math.max(4, Math.min(44, Math.min(availW / widthUnits, availH / heightUnits)));
 
                 const boardW = this.hexRadius * widthUnits;
                 const boardH = this.hexRadius * heightUnits;
@@ -3347,80 +4641,118 @@
 
             drawRoads(grid) {
                 const ctx = this.ctx;
-                const bridgeHexes = [];
+                const mainPath = Array.isArray(grid.roadPath) ? grid.roadPath : [];
+                const secondaryPath = Array.isArray(grid.secondaryRoadPath) ? grid.secondaryRoadPath : [];
+                const bridges = [];
+                const drawPath = (path, kind, surface) => {
+                    if (!path || path.length < 2) return;
+                    const points = path.map(h => this.hexToPixel(h));
+                    const radius = this.hexRadius;
+                    const width = kind === 'MAIN' ? Math.max(5, radius * 0.30) : Math.max(3.5, radius * 0.19);
+                    const earth = kind === 'MAIN' ? '#b18b5d' : '#c9ad7e';
+                    const stone = '#b9b8ad';
+                    const fill = surface === 'STONE' ? stone : earth;
 
-                ctx.save();
-                ctx.strokeStyle = '#9c7c54';
-                ctx.lineWidth = Math.max(2.6, this.hexRadius * 0.13);
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
-                const path = Array.isArray(grid.roadPath) && grid.roadPath.length > 0
-                    ? grid.roadPath
-                    : null;
-
-                if (path) {
-                    const first = path[0];
-                    const pStart = this.hexToPixel(first);
+                    ctx.save();
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
                     ctx.beginPath();
-                    ctx.moveTo(pStart.x, pStart.y - this.hexRadius * 0.85);
-                    ctx.lineTo(pStart.x, pStart.y);
-
-                    for (let i = 1; i < path.length; i++) {
-                        const pt = this.hexToPixel(path[i]);
-                        ctx.lineTo(pt.x, pt.y);
-                    }
-
-                    const last = path[path.length - 1];
-                    const pEnd = this.hexToPixel(last);
-                    ctx.lineTo(pEnd.x, pEnd.y + this.hexRadius * 0.85);
+                    ctx.moveTo(points[0].x, points[0].y - radius * 0.86);
+                    for (const pt of points) ctx.lineTo(pt.x, pt.y);
+                    ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y + radius * 0.86);
+                    ctx.strokeStyle = kind === 'MAIN' ? '#59452f' : '#806747';
+                    ctx.lineWidth = width + (kind === 'MAIN' ? 2.2 : 1.5);
+                    ctx.stroke();
+                    ctx.strokeStyle = fill;
+                    ctx.lineWidth = width;
                     ctx.stroke();
 
-                    for (const hex of path) {
-                        if (hex.terrain.id === 'RIVER') {
-                            bridgeHexes.push(this.hexToPixel(hex));
-                        }
-                    }
-                } else {
-                    for (const hex of grid.hexList) {
-                        if (!hex.hasRoad) continue;
-                        const p1 = this.hexToPixel(hex);
-
-                        for (const n of grid.getNeighbors(hex)) {
-                            if (n.hasRoad && (n.row > hex.row || (n.row === hex.row && n.col > hex.col))) {
-                                const p2 = this.hexToPixel(n);
-                                ctx.beginPath();
-                                ctx.moveTo(p1.x, p1.y);
-                                ctx.lineTo(p2.x, p2.y);
-                                ctx.stroke();
-                            }
-                        }
-
-                        if (hex.row === 0 || hex.row === grid.rows - 1) {
-                            const edgeY = hex.row === 0 ? p1.y - this.hexRadius * 0.85 : p1.y + this.hexRadius * 0.85;
+                    // Giunti delle lastre sulla strada principale pavimentata.
+                    if (surface === 'STONE') {
+                        ctx.strokeStyle = 'rgba(65, 66, 63, 0.48)';
+                        ctx.lineWidth = Math.max(0.8, width * 0.075);
+                        for (let i = 1; i < points.length - 1; i++) {
+                            const a = points[i - 1], b = points[i + 1];
+                            const angle = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
+                            const half = width * 0.43;
                             ctx.beginPath();
-                            ctx.moveTo(p1.x, p1.y);
-                            ctx.lineTo(p1.x, edgeY);
+                            ctx.moveTo(points[i].x + Math.cos(angle) * half, points[i].y + Math.sin(angle) * half);
+                            ctx.lineTo(points[i].x - Math.cos(angle) * half, points[i].y - Math.sin(angle) * half);
                             ctx.stroke();
                         }
-
-                        if (hex.terrain.id === 'RIVER') {
-                            bridgeHexes.push(p1);
-                        }
+                    } else {
+                        // Traccia centrale leggermente irregolare per rendere leggibile la terra battuta.
+                        ctx.strokeStyle = kind === 'MAIN' ? 'rgba(83, 58, 34, 0.25)' : 'rgba(115, 86, 54, 0.22)';
+                        ctx.lineWidth = Math.max(0.8, width * 0.10);
+                        ctx.setLineDash([radius * 0.12, radius * 0.20]);
+                        ctx.beginPath();
+                        ctx.moveTo(points[0].x, points[0].y - radius * 0.8);
+                        for (const pt of points) ctx.lineTo(pt.x, pt.y);
+                        ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y + radius * 0.8);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
                     }
-                }
-                ctx.restore();
+                    ctx.restore();
 
-                for (const p1 of bridgeHexes) {
+                    for (let i = 0; i < path.length; i++) {
+                        if (path[i].terrain.id !== 'RIVER') continue;
+                        const before = points[Math.max(0, i - 1)];
+                        const after = points[Math.min(points.length - 1, i + 1)];
+                        let angle = Math.atan2(after.y - before.y, after.x - before.x);
+                        if (!Number.isFinite(angle)) angle = Math.PI / 2;
+                        bridges.push({ point: points[i], angle, surface });
+                    }
+                };
+
+                drawPath(mainPath, 'MAIN', grid.mainRoadSurface || 'EARTH');
+                drawPath(secondaryPath, 'SECONDARY', 'EARTH');
+
+                // Fallback per mappe/salvataggi precedenti che conservano solo hasRoad.
+                if (!mainPath.length) {
+                    const legacy = grid.hexList.filter(h => h.hasRoad).sort((a, b) => a.row - b.row);
+                    if (legacy.length > 1) drawPath(legacy, 'MAIN', 'EARTH');
+                }
+
+                for (const bridge of bridges) {
+                    const { point, angle, surface } = bridge;
+                    const r = this.hexRadius;
+                    const length = r * 1.78;
+                    const width = r * 0.52;
                     ctx.save();
-                    const bw = this.hexRadius * 0.54;
-                    const bh = this.hexRadius * 0.38;
-                    ctx.fillStyle = '#44403c';
-                    ctx.strokeStyle = '#e7d8c1';
-                    ctx.lineWidth = 1.6;
-                    this.traceRoundedRect(p1.x - bw / 2, p1.y - bh / 2, bw, bh, 3);
+                    ctx.translate(point.x, point.y);
+                    ctx.rotate(angle);
+                    // Spalle e impalcato: il ponte attraversa visivamente l'intero esagono.
+                    ctx.fillStyle = surface === 'STONE' ? '#57534e' : '#5b4632';
+                    ctx.strokeStyle = surface === 'STONE' ? '#d6d3d1' : '#d6bd91';
+                    ctx.lineWidth = Math.max(1.2, r * 0.045);
+                    this.traceRoundedRect(-length / 2, -width / 2, length, width, r * 0.07);
                     ctx.fill();
                     ctx.stroke();
+                    if (surface === 'STONE') {
+                        ctx.strokeStyle = 'rgba(230, 225, 214, 0.55)';
+                        ctx.lineWidth = Math.max(0.8, r * 0.025);
+                        for (let x = -length / 2 + r * 0.24; x < length / 2; x += r * 0.25) {
+                            ctx.beginPath(); ctx.moveTo(x, -width / 2 + 1); ctx.lineTo(x, width / 2 - 1); ctx.stroke();
+                        }
+                        // Parapetti in pietra.
+                        ctx.strokeStyle = '#d6d3d1';
+                        ctx.lineWidth = Math.max(1.2, r * 0.055);
+                        for (const side of [-1, 1]) {
+                            ctx.beginPath(); ctx.moveTo(-length / 2, side * width * 0.43); ctx.lineTo(length / 2, side * width * 0.43); ctx.stroke();
+                        }
+                    } else {
+                        // Tavole trasversali e travi longitudinali per un ponte ligneo.
+                        ctx.strokeStyle = '#d6bd91';
+                        ctx.lineWidth = Math.max(0.8, r * 0.035);
+                        for (let x = -length / 2 + r * 0.12; x < length / 2; x += r * 0.18) {
+                            ctx.beginPath(); ctx.moveTo(x, -width / 2 + 2); ctx.lineTo(x, width / 2 - 2); ctx.stroke();
+                        }
+                        ctx.strokeStyle = '#493522';
+                        ctx.lineWidth = Math.max(1, r * 0.045);
+                        for (const side of [-1, 1]) {
+                            ctx.beginPath(); ctx.moveTo(-length / 2, side * width * 0.43); ctx.lineTo(length / 2, side * width * 0.43); ctx.stroke();
+                        }
+                    }
                     ctx.restore();
                 }
             }
@@ -3612,6 +4944,17 @@
                 this.canvas = document.getElementById('hex-canvas');
                 this.container = document.getElementById('canvas-container');
                 this.renderer = new CanvasRenderer(this.canvas);
+                this.boardZoom = 1;
+                this.boardPanX = 0;
+                this.boardPanY = 0;
+                this.panPointerId = null;
+                this.panStart = null;
+                this.panMoved = false;
+                this.suppressNextCanvasClick = false;
+                this.activePointers = new Map();
+                this.pinchStartDistance = 0;
+                this.pinchStartZoom = 1;
+                this.applyBoardZoom();
 
                 this.inputSeed = document.getElementById('input-seed');
                 this.selectSize = document.getElementById('select-size');
@@ -3652,6 +4995,7 @@
                 this.hoveredHex = null;
                 this.toastTimer = null;
                 this.pendingImportSnapshot = null;
+                this.lastMoveSnapshot = null;
 
                 this.populateArmySelectors();
                 this.updateSwapButtonUI();
@@ -3676,12 +5020,58 @@
                 const era = this.selectEra.value;
                 const lists = ARMY_LISTS[era] || ARMY_LISTS.HISTORICAL;
                 const keys = Object.keys(lists);
-
                 const prevNorth = this.selectArmyNorth.value;
                 const prevSouth = this.selectArmySouth.value;
 
                 this.selectArmyNorth.innerHTML = '';
                 this.selectArmySouth.innerHTML = '';
+
+                // Gli scenari storici hanno eserciti e schieramenti prestabiliti:
+                // mostriamo le due fazioni effettive e blocchiamo la selezione.
+                const scenarioId = this.selectScenario ? this.selectScenario.value : 'PROCEDURAL';
+                const historicalArmies = {
+                    MARATHON: ['Impero persiano', 'Ateniesi e alleati greci'],
+                    THERMOPYLAE: ['Impero persiano', 'Alleanza greca'],
+                    LEUCTRA: ['Spartani e alleati', 'Tebani e alleati'],
+                    TREBBIA: ['Cartaginesi', 'Repubblica romana'],
+                    CANNAE: ['Cartaginesi', 'Repubblica romana'],
+                    ZAMA: ['Cartaginesi', 'Repubblica romana'],
+                    CYNOSCEPHALAE: ['Regno di Macedonia', 'Repubblica romana'],
+                    ADRIANOPLE: ['Goti', 'Romani tardoimperiali'],
+                    CATALAUNIAN: ['Unni e alleati', 'Coalizione romano-visigota'],
+                    DARA: ['Impero sasanide', 'Impero bizantino'],
+                    YARMOUK: ['Califfato dei Rashidun', 'Impero bizantino'],
+                    POITIERS: ['Omayyadi di al-Andalus', 'Franchi'],
+                    HASTINGS: ['Normanni', 'Anglosassoni'],
+                    HATTIN: ['Ayyubidi', 'Regno di Gerusalemme'],
+                    BANNOCKBURN: ['Scozzesi', 'Inglesi'],
+                    CRECY: ['Inglesi', 'Francesi'],
+                    AGINCOURT: ['Francesi', 'Inglesi']
+                };
+
+                if (era === 'HISTORICAL' && scenarioId !== 'PROCEDURAL' && historicalArmies[scenarioId]) {
+                    const [northName, southName] = historicalArmies[scenarioId];
+                    const northKey = lists[prevNorth] ? prevNorth : keys[0];
+                    const southKey = lists[prevSouth] ? prevSouth : (keys[1] || keys[0]);
+
+                    const optN = document.createElement('option');
+                    optN.value = northKey;
+                    optN.textContent = `Nord: ${northName}`;
+                    this.selectArmyNorth.appendChild(optN);
+
+                    const optS = document.createElement('option');
+                    optS.value = southKey;
+                    optS.textContent = `Sud: ${southName}`;
+                    this.selectArmySouth.appendChild(optS);
+
+                    this.selectArmyNorth.value = northKey;
+                    this.selectArmySouth.value = southKey;
+                    this.selectArmyNorth.disabled = true;
+                    this.selectArmySouth.disabled = true;
+                    this.selectArmyNorth.title = `Esercito storico dello scenario: ${northName}`;
+                    this.selectArmySouth.title = `Esercito storico dello scenario: ${southName}`;
+                    return;
+                }
 
                 keys.forEach(k => {
                     const optN = document.createElement('option');
@@ -3697,6 +5087,10 @@
 
                 this.selectArmyNorth.value = lists[prevNorth] ? prevNorth : keys[0];
                 this.selectArmySouth.value = lists[prevSouth] ? prevSouth : (keys[1] || keys[0]);
+                this.selectArmyNorth.disabled = false;
+                this.selectArmySouth.disabled = false;
+                this.selectArmyNorth.title = 'Composizione Esercito Nord';
+                this.selectArmySouth.title = 'Composizione Esercito Sud';
             }
 
             updateSwapButtonUI() {
@@ -3786,8 +5180,25 @@
                     this.render();
                 });
 
+                document.getElementById('btn-undo-move').addEventListener('click', () => this.undoLastMove());
+
+                // Ctrl+Z richiama la stessa funzione del pulsante Annulla mossa.
+                window.addEventListener('keydown', (event) => {
+                    if (!(event.ctrlKey && event.key.toLowerCase() === 'z') || event.shiftKey || event.altKey) return;
+                    const target = event.target;
+                    const editing = target && (
+                        target.isContentEditable ||
+                        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+                    );
+                    if (editing || !this.lastMoveSnapshot || this.aiThinking || this.isAiControlledTurn()) return;
+                    event.preventDefault();
+                    this.undoLastMove();
+                });
+
                 document.getElementById('btn-end-turn').addEventListener('click', () => {
                     if (this.aiThinking || this.isAiControlledTurn() || this.battle.winner) return;
+                    this.lastMoveSnapshot = null;
+                    this.updateUndoButton();
                     this.battle.endTurn();
                     this.selectedHex = null;
                     this.updateTurnBar();
@@ -3802,6 +5213,8 @@
                 });
 
                 document.getElementById('btn-reset-armies').addEventListener('click', () => {
+                    this.lastMoveSnapshot = null;
+                    this.updateUndoButton();
                     this.invalidateAiExecution();
                     this.setCommandControlsEnabled(true);
                     const scenarioId = this.selectScenario.value !== 'PROCEDURAL' ? this.selectScenario.value : null;
@@ -3844,17 +5257,37 @@
                     }
                 });
 
+                const historyButton = document.getElementById('btn-battle-history');
+                const historyModal = document.getElementById('battle-history-modal');
+                const updateHistoryButton = () => historyButton.classList.toggle('hidden', this.selectScenario.value === 'PROCEDURAL');
                 this.selectScenario.addEventListener('change', () => {
                     const isProc = this.selectScenario.value === 'PROCEDURAL';
                     this.proceduralControls.classList.toggle('hidden', !isProc);
+                    this.populateArmySelectors();
+                    updateHistoryButton();
                     this.regenerateMap();
                 });
+                updateHistoryButton();
+                historyButton.addEventListener('click', () => {
+                    renderBattleHistory(this.selectScenario.value);
+                    historyModal.classList.remove('hidden');
+                    historyModal.classList.add('flex');
+                });
+                const closeHistoryModal = () => {
+                    historyModal.classList.add('hidden');
+                    historyModal.classList.remove('flex');
+                };
+                document.getElementById('btn-close-battle-history').addEventListener('click', closeHistoryModal);
+                document.getElementById('btn-close-battle-history-footer').addEventListener('click', closeHistoryModal);
+                historyModal.addEventListener('click', (e) => { if (e.target === historyModal) closeHistoryModal(); });
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !historyModal.classList.contains('hidden')) closeHistoryModal(); });
 
                 [this.selectArmyNorth, this.selectArmySouth].forEach(sel => {
                     sel.addEventListener('change', () => {
                         if (this.selectScenario.value !== 'PROCEDURAL') {
                             this.selectScenario.value = 'PROCEDURAL';
                             this.proceduralControls.classList.remove('hidden');
+                            historyButton.classList.add('hidden');
                         }
                         this.regenerateMap();
                     });
@@ -3902,6 +5335,7 @@
                     if (this.aiThinking || this.isAiControlledTurn()) return;
                     const unit = this.battle.getSelectedUnit();
                     const res = this.battle.rotateUnit(unit, -1);
+                    if (res.ok) { this.lastMoveSnapshot = null; this.updateUndoButton(); }
                     this.showToast(res.msg);
                     this.updateTurnBar();
                     this.updateUnitInspector();
@@ -3912,6 +5346,7 @@
                     if (this.aiThinking || this.isAiControlledTurn()) return;
                     const unit = this.battle.getSelectedUnit();
                     const res = this.battle.rotateUnit(unit, 1);
+                    if (res.ok) { this.lastMoveSnapshot = null; this.updateUndoButton(); }
                     this.showToast(res.msg);
                     this.updateTurnBar();
                     this.updateUnitInspector();
@@ -3942,6 +5377,86 @@
                     }
                 });
 
+                // Pan sempre attivo: trascinamento della plancia a qualsiasi livello di zoom.
+                const centerBoardButton = document.getElementById('btn-center-board');
+                centerBoardButton.addEventListener('click', () => {
+                    this.boardPanX = 0;
+                    this.boardPanY = 0;
+                    this.applyBoardZoom();
+                });
+
+                // Zoom della plancia: rotella del mouse e pinch su touchscreen.
+                this.canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+                    this.setBoardZoom(this.boardZoom * factor);
+                }, { passive: false });
+
+                this.canvas.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'mouse') {
+                        if (e.button !== 0) return;
+                        this.panPointerId = e.pointerId;
+                        this.panStart = { x: e.clientX, y: e.clientY, panX: this.boardPanX, panY: this.boardPanY };
+                        this.panMoved = false;
+                        this.canvas.style.cursor = 'grabbing';
+                        this.canvas.setPointerCapture(e.pointerId);
+                        e.preventDefault();
+                        return;
+                    }
+                    if (e.pointerType !== 'touch') return;
+                    this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                    if (this.activePointers.size === 2) {
+                        const pts = Array.from(this.activePointers.values());
+                        this.pinchStartDistance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        this.pinchStartZoom = this.boardZoom;
+                    }
+                });
+
+                this.canvas.addEventListener('pointermove', (e) => {
+                    if (this.panPointerId === e.pointerId && this.panStart) {
+                        const dx = e.clientX - this.panStart.x;
+                        const dy = e.clientY - this.panStart.y;
+                        if (Math.abs(dx) + Math.abs(dy) > 3) this.panMoved = true;
+                        if (this.panMoved) {
+                            this.boardPanX = this.panStart.panX + dx;
+                            this.boardPanY = this.panStart.panY + dy;
+                            this.applyBoardZoom();
+                            e.preventDefault();
+                        }
+                        return;
+                    }
+                    if (e.pointerType !== 'touch' || !this.activePointers.has(e.pointerId)) return;
+                    this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                    if (this.activePointers.size >= 2 && this.pinchStartDistance > 0) {
+                        const pts = Array.from(this.activePointers.values()).slice(0, 2);
+                        const distance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        this.setBoardZoom(this.pinchStartZoom * (distance / this.pinchStartDistance));
+                    }
+                });
+
+                const endPan = (e) => {
+                    if (this.panPointerId !== e.pointerId) return;
+                    if (this.panMoved) this.suppressNextCanvasClick = true;
+                    this.panPointerId = null;
+                    this.panStart = null;
+                    this.canvas.style.cursor = 'grab';
+                };
+                this.canvas.addEventListener('pointerup', endPan);
+                this.canvas.addEventListener('pointercancel', endPan);
+
+                const endPinch = (e) => {
+                    this.activePointers.delete(e.pointerId);
+                    if (this.activePointers.size < 2) this.pinchStartDistance = 0;
+                    if (this.activePointers.size === 2) {
+                        const pts = Array.from(this.activePointers.values());
+                        this.pinchStartDistance = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                        this.pinchStartZoom = this.boardZoom;
+                    }
+                };
+                this.canvas.addEventListener('pointerup', endPinch);
+                this.canvas.addEventListener('pointercancel', endPinch);
+                this.canvas.addEventListener('lostpointercapture', endPinch);
+
                 this.canvas.addEventListener('mousemove', (e) => {
                     const rect = this.canvas.getBoundingClientRect();
                     const scaleX = this.canvas.width / rect.width;
@@ -3969,6 +5484,10 @@
                 });
 
                 this.canvas.addEventListener('click', (e) => {
+                    if (this.suppressNextCanvasClick) {
+                        this.suppressNextCanvasClick = false;
+                        return;
+                    }
                     this.hideUnitTooltip();
                     const rect = this.canvas.getBoundingClientRect();
                     const scaleX = this.canvas.width / rect.width;
@@ -4057,6 +5576,18 @@
                         this.render();
                     });
                     ro.observe(this.container);
+                }
+            }
+
+            setBoardZoom(value) {
+                this.boardZoom = Math.max(0.65, Math.min(3.5, value));
+                this.applyBoardZoom();
+            }
+
+            applyBoardZoom() {
+                if (this.canvas) {
+                    this.canvas.style.transform = `translate(${this.boardPanX}px, ${this.boardPanY}px) scale(${this.boardZoom})`;
+                    this.canvas.style.cursor = this.panPointerId !== null ? 'grabbing' : 'grab';
                 }
             }
 
@@ -4151,6 +5682,8 @@
                     const targetInfo = targets.get(clickedUnit.id);
                     if (targetInfo) {
                         const res = this.battle.resolveCombat(selectedUnit, clickedUnit, targetInfo.mode);
+                        this.lastMoveSnapshot = null;
+                        this.updateUndoButton();
                         this.showToast(res.msg);
                         this.updateTurnBar();
                         this.updateUnitInspector();
@@ -4164,11 +5697,14 @@
                 if (selectedUnit && selectedUnit.faction === this.battle.activeFaction && !this.isAiControlledTurn() && !clickedUnit) {
                     const reachable = this.battle.getReachableHexes(selectedUnit);
                     if (reachable.has(HexGrid.key(clickedHex.q, clickedHex.r))) {
+                        const beforeMove = this.captureMoveSnapshot();
                         const res = this.battle.executeMove(selectedUnit, clickedHex);
                         this.showToast(res.msg);
                         if (res.ok) {
+                            this.lastMoveSnapshot = beforeMove;
                             this.selectedHex = this.grid.getHex(selectedUnit.q, selectedUnit.r);
                         }
+                        this.updateUndoButton();
                         this.updateTurnBar();
                         this.updateUnitInspector();
                         this.render();
@@ -4206,9 +5742,6 @@
 
             updateHoverHud(hex) {
                 if (!hex) return;
-                document.getElementById('hud-coords').textContent = `q: ${hex.q}, r: ${hex.r}, s: ${hex.s}`;
-                document.getElementById('hud-elevation').textContent = `Alt: ${hex.elevation.toFixed(2)}`;
-
                 const isBridge = hex.terrain.id === 'RIVER' && hex.hasRoad;
                 const terrainLabel = isBridge
                     ? 'Ponte Stradale (su Fiume)'
@@ -4413,7 +5946,29 @@
                 }, 2600);
             }
 
+            undoLastMove() {
+                if (!this.lastMoveSnapshot || this.aiThinking || this.isAiControlledTurn()) return;
+                const snapshot = this.lastMoveSnapshot;
+                this.lastMoveSnapshot = null;
+                this.applyImportedSnapshot(snapshot);
+                this.updateUndoButton();
+                this.showToast('Ultima mossa annullata.');
+            }
+
+            updateUndoButton() {
+                const button = document.getElementById('btn-undo-move');
+                if (button) button.disabled = !this.lastMoveSnapshot || this.aiThinking || this.isAiControlledTurn();
+            }
+
+            captureMoveSnapshot() {
+                const serialized = SaveGameManager.serialize(this);
+                const parsed = SaveGameManager.parseAndValidate(serialized);
+                return parsed.ok ? parsed.snapshot : null;
+            }
+
             regenerateMap() {
+                this.lastMoveSnapshot = null;
+                this.updateUndoButton();
                 this.invalidateAiExecution();
                 this.setCommandControlsEnabled(true);
 
@@ -4631,6 +6186,8 @@
             }
 
             applyImportedSnapshot(snapshot) {
+                this.lastMoveSnapshot = null;
+                this.updateUndoButton();
                 this.invalidateAiExecution();
                 this.setCommandControlsEnabled(true);
 
@@ -4641,6 +6198,11 @@
                 this.populateArmySelectors();
 
                 this.selectScenario.value = config.scenario;
+                const historyButton = document.getElementById('btn-battle-history');
+                if (historyButton) historyButton.classList.toggle('hidden', config.scenario === 'PROCEDURAL');
+                this.selectArmyNorth.value = config.northArmyId;
+                this.selectArmySouth.value = config.southArmyId;
+                this.populateArmySelectors();
                 this.proceduralControls.classList.toggle('hidden', config.scenario !== 'PROCEDURAL');
                 this.inputSeed.value = config.seed;
                 this.selectBiome.value = config.biome;
@@ -4663,9 +6225,6 @@
                 if (config.humanFaction) {
                     this.humanFaction = config.humanFaction;
                 }
-                this.selectArmyNorth.value = config.northArmyId;
-                this.selectArmySouth.value = config.southArmyId;
-
                 if (config.visualOptions) {
                     this.toggleCoords.checked = !!config.visualOptions.showCoords;
                     this.toggleDeploy.checked = !!config.visualOptions.showDeploy;
